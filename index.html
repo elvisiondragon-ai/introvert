@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
+  <meta name="description" content="How an introvert generates up to $10,000/day with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1572796670108871');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {
+      content_name: 'Faceless Introvert AI Blueprint',
+      value: 27,
+      currency: 'USD'
+    });
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1572796670108871&ev=ViewContent&noscript=1" alt="" /></noscript>
+
+  <style>
+    :root {
+      --bg-pitch: #000000;
+      --bg-obsidian: #08080A;
+      --bg-surface: #101014;
+      --bg-elevated: #16161C;
+      --gold: #D4AF37;
+      --gold-soft: #E3C76B;
+      --gold-dim: rgba(212, 175, 55, 0.12);
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --silver: #FFFFFF;
+      --text-primary: #FFFFFF;
+      --text-secondary: #F5F7FA;
+      --text-muted: #E2E8F0;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-editorial: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-pitch);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-pitch);
+      color: var(--text-primary);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Obsidian & Gold Glow */
+    .quantum-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 68% 44% at 50% -10%, rgba(212, 175, 55, 0.075) 0%, transparent 72%),
+        radial-gradient(ellipse 50% 40% at 88% 35%, rgba(196, 199, 206, 0.035) 0%, transparent 65%),
+        radial-gradient(ellipse 58% 45% at 12% 78%, rgba(212, 175, 55, 0.04) 0%, transparent 72%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .reading-col {
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Sticky Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--gold);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14), transparent);
+      flex-shrink: 0;
+    }
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+    .nav-cta {
+      padding: 10px 18px;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      color: var(--gold) !important;
+      background: rgba(212, 175, 55, 0.08);
+      font-family: var(--font-mono);
+      font-size: 12px !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase;
+      transition: all 0.25s !important;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: #000000 !important;
+    }
+    @media (max-width: 880px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* Section Base */
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+    .section-obsidian {
+      background-color: var(--bg-obsidian);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.24;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+    .editorial-lead {
+      font-family: var(--font-editorial);
+      font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+      font-style: italic;
+      color: var(--silver);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .prose p {
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+    .prose p strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .prose em {
+      font-family: var(--font-editorial);
+      color: var(--silver);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 108px 0 92px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 8px 18px;
+      border: 1px solid rgba(196, 199, 206, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.025);
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.05rem, 4.5vw, 3.55rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.18;
+      max-width: 920px;
+      margin: 0 auto 24px;
+      color: #FFFFFF;
+    }
+    .hero-gold-line {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      color: var(--gold-soft);
+      margin-bottom: 28px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.55;
+    }
+    .hero-desc {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      font-size: 1.07rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+    .hero-desc strong {
+      color: var(--text-primary);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 34px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #D4AF37 0%, #B48D1F 100%);
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 38px rgba(212, 175, 55, 0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 44px rgba(212, 175, 55, 0.34);
+      filter: brightness(1.06);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 17px 26px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--silver);
+      border: 1px solid rgba(196, 199, 206, 0.25);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold-border);
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.05);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 52px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-meta-item {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .hero-meta-item strong {
+      color: var(--silver);
+      font-weight: 500;
+    }
+
+    /* Intimate Letter / Quote Pullouts */
+    .intimate-quote {
+      border-left: 2px solid var(--gold);
+      padding: 14px 0 14px 24px;
+      margin: 34px 0;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.055) 0%, transparent 100%);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .intimate-quote p {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    /* Empty Visual Frame Slots */
+    .visual-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+    .visual-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+    @media (max-width: 860px) {
+      .visual-grid-2, .visual-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .visual-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(22, 22, 28, 0.92) 0%, rgba(8, 8, 10, 0.98) 100%);
+      border: 1px dashed rgba(212, 175, 55, 0.28);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
+      min-height: 250px;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+    .visual-slot:hover {
+      border-color: rgba(212, 175, 55, 0.52);
+    }
+    .visual-slot.cinematic {
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      max-width: 880px;
+      margin: 44px auto 0;
+    }
+    .visual-slot.portrait {
+      min-height: 310px;
+    }
+    .visual-slot-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .visual-slot-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .visual-slot-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    /* Nervous System Bug Contrast Card */
+    .story-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+      margin-top: 32px;
+    }
+    @media (max-width: 900px) {
+      .story-split { grid-template-columns: 1fr; }
+    }
+    .nerve-card {
+      position: sticky;
+      top: 102px;
+      background: linear-gradient(160deg, #101015 0%, #050507 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      overflow: hidden;
+    }
+    .nerve-card::after {
+      content: '';
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+    @media (max-width: 900px) {
+      .nerve-card { position: static; }
+    }
+    .nerve-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .nerve-formula {
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin: 16px 0;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .nerve-formula .warn { color: #F87171; font-weight: 500; }
+    .nerve-formula .ok { color: var(--gold-soft); font-weight: 500; }
+    .nerve-caption {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* 4-Step Method Cards */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+    }
+    @media (max-width: 840px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+    .method-card {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .method-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-3px);
+    }
+    .method-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+    }
+    .method-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+    .method-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.78;
+    }
+    .method-tag {
+      margin-top: auto;
+      padding-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--silver);
+      opacity: 0.78;
+      letter-spacing: 0.08em;
+    }
+
+    /* Modular Ebook Philosophy Section (Outside FAQ) */
+    .modular-banner {
+      background: linear-gradient(155deg, rgba(22, 22, 28, 0.96) 0%, rgba(10, 10, 14, 0.98) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      margin-bottom: 36px;
+    }
+    .modular-banner p {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      line-height: 1.82;
+      margin-bottom: 14px;
+    }
+    .modular-banner p:last-child {
+      margin-bottom: 0;
+    }
+    .modular-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 840px) {
+      .modular-grid { grid-template-columns: 1fr; }
+    }
+    .modular-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+    }
+    .modular-card[data-addon-target] {
+      cursor: pointer;
+    }
+    .modular-card[data-addon-target]:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+    .modular-card[data-addon-target].selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .modular-action {
+      margin-top: auto;
+      padding-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .modular-card.core {
+      border-color: var(--gold-border);
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.06) 0%, var(--bg-surface) 100%);
+    }
+    .modular-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modular-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+    }
+    .modular-price {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .modular-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+    .modular-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    /* Interactive Checkout Box */
+    .checkout-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(170deg, #111116 0%, #08080B 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 42px 34px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+    }
+    @media (max-width: 640px) {
+      .checkout-shell { padding: 28px 20px; }
+    }
+    .core-item-box {
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .core-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .core-item-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .core-item-price {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .core-bullets {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .addon-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .addon-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .addon-card:hover {
+      border-color: rgba(212, 175, 55, 0.42);
+    }
+    .addon-card.selected,
+    .addon-card:has(.addon-checkbox:checked) {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.075);
+    }
+    .addon-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: #D4AF37;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .addon-body {
+      flex: 1;
+    }
+    .addon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .addon-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .addon-price {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      flex-shrink: 0;
+    }
+    .addon-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Order Summary */
+    .summary-box {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .summary-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .summary-lines {
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .summary-line.sum-row-addon {
+      display: none;
+    }
+    .summary-line.sum-row-addon.visible-row {
+      display: flex;
+    }
+    .checkout-shell:has(#addon-meta-guide:checked) .sum-row-meta {
+      display: flex;
+    }
+    .checkout-shell:has(#addon-nerve-audio:checked) .sum-row-audio {
+      display: flex;
+    }
+    .checkout-shell:has(#addon-setup-dfy:checked) .sum-row-dfy {
+      display: flex;
+    }
+    html:not([data-js-active="true"]) .checkout-shell:has(.addon-checkbox:checked) .total-num,
+    html:not([data-js-active="true"]) .checkout-shell:has(.addon-checkbox:checked) .btn-num {
+      display: none;
+    }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked) #checkout-total::after { content: "$37.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked) #paypal-btn-text::after { content: " $37.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked) #checkout-total::after { content: "$47.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked) #paypal-btn-text::after { content: " $47.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked) #checkout-total::after { content: "$227.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $227.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked) #checkout-total::after { content: "$57.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked) #paypal-btn-text::after { content: " $57.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$237.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $237.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$247.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $247.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$257.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $257.00"; }
+    .summary-line span:last-child {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+    .summary-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .summary-total-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .summary-total-amount {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* Form Fields */
+    .form-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--silver);
+      margin-bottom: 7px;
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .field-input {
+      width: 100%;
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+    }
+    .error-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .error-banner.show { display: block; }
+    .status-banner {
+      display: none;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      margin-top: 16px;
+      text-align: center;
+      line-height: 1.65;
+    }
+    .status-banner.show { display: block; }
+
+    .checkout-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    /* 7-Day Guarantee Block */
+    .guarantee-box {
+      max-width: 780px;
+      margin: 42px auto 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .guarantee-box { flex-direction: column; }
+    }
+    .guarantee-shield {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .guarantee-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .guarantee-box p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 780px;
+      margin: 40px auto 0;
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .faq-item[data-open="true"] {
+      border-color: var(--gold-border);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 22px 24px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      color: var(--gold);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-answer {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+    .faq-answer-body {
+      padding: 0 24px 22px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .faq-answer-body strong {
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-pitch);
+      padding: 48px 0 60px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .footer-disclaimer {
+      max-width: 740px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quantum-ambient" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">eL</span>
+        <span class="brand-text">eL VISION · QUIET WEALTH</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#introvert-reality">The Reality</a>
+        <a href="#origin-story">The 17-Year Bug</a>
+        <a href="#method">4-Step Method</a>
+        <a href="#modular-philosophy">Modular Access</a>
+        <a href="#faq">FAQ</a>
+        <a href="#checkout" class="nav-cta">Start Quietly · $27</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <div class="container reveal">
+        <div class="hero-badge">FOR INTROVERTS BUILDING PRIVACY-FIRST INCOME IN A FRAGILE ECONOMY</div>
+        <h1 class="hero-title">
+          How an Introvert Generates Up to $10,000/Day With Simple AI Digital Products — Without Ever Showing His Face on Camera.
+        </h1>
+        <p class="hero-gold-line">
+          “Even love requires money — because protecting the peace and future of the people you cherish cannot be built on empty promises.”
+        </p>
+        <p class="hero-desc">
+          Look around at today’s economy. Everything is getting harder. Real careers are quietly replaced by AI, prices climb faster than paychecks, and politicians only protect themselves. When the noise settles, <strong>you walk on your own two feet</strong>. Nobody is coming to rescue your household. Here is the exact step-by-step AI system I built to research high-demand markets, create Ebooks, PDFs, Audios, and digital products behind closed doors, and generate life-changing income without sacrificing my privacy or showing my face for a single second.
+        </p>
+        <div class="hero-actions">
+          <a href="#checkout" class="btn-primary">Get The Faceless AI Ebook — $27</a>
+          <a href="#origin-story" class="btn-secondary">Read My 17-Year Story ↓</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item"><strong>100% Faceless</strong> · Zero Camera Required</div>
+          <div class="hero-meta-item"><strong>Modular System</strong> · Buy Only What You Need</div>
+          <div class="hero-meta-item"><strong>7-Day</strong> · No-Drama Return Guarantee</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHAPTER I: THE INTROVERT'S SILENT DILEMMA -->
+    <section id="introvert-reality" class="section-obsidian">
+      <div class="container reading-col prose reveal">
+        <span class="eyebrow">Chapter I · The Introvert’s Dilemma</span>
+        <h2 class="section-title">Why Being Forced Onto Camera Feels Like Selling a Piece of Your Soul</h2>
+        <p class="editorial-lead">
+          If you are an introvert, you already know how exhausting it is to be told that the only way to survive financially online is to perform.
+        </p>
+        <p>
+          Everywhere you look, loud internet gurus hand out the exact same prescription: <em>“Turn on your camera. Talk for hours on Reels. Build a personal brand. Show your morning routine. Post three videos a day.”</em>
+        </p>
+        <p>
+          For an extrovert who feeds off attention, that might feel like a game. For an introvert, being forced to put your face, your voice, and your private life on display for strangers just to pay the bills feels deeply unnatural — almost humiliating. You are not lazy, and you are certainly not afraid of quiet, focused work. <strong>What drains you is performing.</strong>
+        </p>
+        <p>
+          Yet the real world doesn’t pause while you guard your energy. We still have responsibilities. We still have someone waiting at home who deserves security, calm, and a life free from constant financial tension. Because whether we admit it or not, <strong>even love needs financial oxygen</strong>.
+        </p>
+        <div class="intimate-quote">
+          <p>
+            “I did not want fame. I did not want followers recognizing me on the street. I just wanted a quiet room, a clear system, and an honest machine that pays for a peaceful life with the woman I love.”
+          </p>
+        </div>
+        <p>
+          That is why I stopped trying to play an extrovert’s game. Instead, I engineered a silent, step-by-step AI workflow. Using specific prompts, I let AI uncover high-demand problems people are already spending money to solve — then create Ebooks, PDFs, guided audio protocols, and even full digital classes (or strategically acquire existing products externally) and sell them through clean Meta Ads. <strong>No face. No personal spotlight. Just quiet execution.</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. PROOF SECTION: META ADS REVENUE (EMPTY VISUAL SLOTS) -->
+    <section id="proof">
+      <div class="container reveal">
+        <div class="reading-col" style="text-align: center;">
+          <span class="eyebrow">Verified Silence · Direct-Response Math</span>
+          <h2 class="section-title">Quiet Systems. Real Meta Ads Numbers.</h2>
+          <p class="editorial-lead" style="margin-bottom: 12px;">
+            Built across multiple faceless Ebooks, PDFs, Audios, and digital products — researched with AI prompts and scaled behind the scenes.
+          </p>
+        </div>
+
+        <div class="visual-grid-2">
+          <div class="visual-slot">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 5-6 4 4"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 01 · Meta Ads Revenue</div>
+            <div class="visual-slot-desc">Dedicated empty frame for Meta Ads Manager revenue &amp; daily payout screenshot.</div>
+          </div>
+
+          <div class="visual-slot">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 02 · ROAS &amp; Funnel Performance</div>
+            <div class="visual-slot-desc">Dedicated empty frame for Meta Ads campaign ROAS and conversion log screenshot.</div>
+          </div>
+
+          <div class="visual-slot">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 03 · Multi-Product Sales Stream</div>
+            <div class="visual-slot-desc">Dedicated empty frame for faceless Ebook, PDF &amp; Audio daily order notifications.</div>
+          </div>
+
+          <div class="visual-slot">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.2-1.5 3-1.5s3 .7 3 1.8-1 1.6-3 2-3 .9-3 2.1 1.2 1.8 3 1.8 3-.6 3-1.6"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 04 · $10,000/Day Scale Snapshot</div>
+            <div class="visual-slot-desc">Dedicated empty frame for peak scaling day Meta Ads dashboard proof.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHAPTER II: THE 17-YEAR BUG IN THE SECRET & BIRTH OF eL VISION -->
+    <section id="origin-story" class="section-obsidian">
+      <div class="container reveal">
+        <div class="reading-col" style="margin-bottom: 18px;">
+          <span class="eyebrow">Chapter II · The 17-Year Truth</span>
+          <h2 class="section-title">“All I Ever Wanted Was to Meditate in Peace. Then Reality Kicked In.”</h2>
+        </div>
+
+        <div class="story-split">
+          <div class="prose">
+            <p class="editorial-lead">
+              Before AI, before Meta Ads, before any of the numbers above — there were seventeen years of obsession, collapse, mountain silence, and one discovery that changed everything.
+            </p>
+            <p>
+              If I strip away all pride and tell you the raw truth: <strong>all I ever wanted in life was to meditate and enjoy a quiet existence</strong>. I never cared for flashing luxury or competing in loud rooms. Sitting still, breathing deeply, and living calmly was always my idea of wealth.
+            </p>
+            <p>
+              But real life has a way of interrupting idealism. Reality kicked in hard: we have people we love, and loving someone deeply means wanting to provide for them without watching them worry about tomorrow’s bills. So I asked myself a question that consumed me for more than fifteen years: <em>How do I multiply my mind power through meditation itself, so stillness creates real-world provision?</em>
+            </p>
+            <p>
+              Seventeen years ago, I devoured everything I could find. I read <em>The Secret</em> by Rhonda Byrne, <em>Mind Power</em> by John Kehoe, <em>The Power of Concentration</em>, <em>How to Win Friends and Influence People</em>, <em>Think and Grow Rich</em>, and hundreds of books on subconscious conditioning and manifestation.
+            </p>
+            <p>
+              <strong>And here is the brutal irony nobody talks about:</strong> the harder and more faithfully I practiced <em>The Secret</em>, the worse things got. My life didn’t magically bloom — <strong>my life actually began falling apart</strong>. Every forced positive thought seemed to trigger the opposite crisis in real life.
+            </p>
+            <p>
+              That contradiction became an obsession. I literally retreated into the mountains to practice real, stripped-down meditation — searching desperately for two things: genuine inner peace, and the hidden <strong>“Bug”</strong> inside Rhonda Byrne’s <em>The Secret</em> that nobody had explained.
+            </p>
+            <p>
+              After more than fifteen years of painful trial and deep inner research, the answer finally clicked into place — and in <strong>2018</strong>, I founded <strong>eL Vision</strong>.
+            </p>
+            <p>
+              The missing variable was never your visualization. <strong>It was always your Nervous System.</strong>
+            </p>
+            <p>
+              Think about it: you can hold a crystal-clear, <strong>4K HD Vision</strong> of wealth in your mind, but if your nervous system underneath is rigid, tense, frantic, and braced for survival, your own biology fights that vision at every turn. A tight nervous system turns big desires into internal friction — creating the exact “falling apart” cycle that breaks so many seekers.
+            </p>
+            <p>
+              At <strong>eL Vision</strong>, we flipped the sequence completely. Instead of forcing willpower, we anchored every breakthrough on a <em>soft, peaceful emotional baseline</em> and specific nerve-calming protocols. When I began using my own custom-built <strong>10-minute Nervous System Trigger Audios</strong> — engineered to gently melt physical nerve tension and guide the subconscious in just ten minutes — both I and our members began witnessing real, stable transformations across health, finances, and love, <strong>without life falling apart</strong>.
+            </p>
+            <p>
+              When you pair a calm, regulated nervous system with a faceless AI business model, execution stops feeling heavy. You make smarter decisions, test ads without panic, and build real income from stillness.
+            </p>
+          </div>
+
+          <aside class="nerve-card">
+            <div class="nerve-label">eL Vision Discovery · Est. 2018</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.32rem; margin-bottom: 12px; color: var(--text-primary);">
+              Why “4K HD Vision” Fails Without Nerve Calibration
+            </h3>
+            <div class="nerve-formula">
+              <div><span class="warn">4K HD Vision + Rigid, Tense Nervous System</span></div>
+              <div style="margin-top: 4px; color: var(--text-muted);">→ Subconscious Friction → Burnout &amp; “Falling Apart”</div>
+            </div>
+            <div class="nerve-formula">
+              <div><span class="ok">Clear Vision + Soft, Regulated Nervous System</span></div>
+              <div style="margin-top: 4px; color: var(--text-muted);">→ 10-Min Audio Alignment → Calm Execution &amp; Flow</div>
+            </div>
+            <p class="nerve-caption">
+              For introverts, your nervous system is your greatest asset — or your loudest bottleneck. When your nerves are calm, building and scaling faceless AI assets becomes quiet, steady, and repeatable.
+            </p>
+          </aside>
+        </div>
+
+        <div class="visual-slot cinematic">
+          <div class="visual-slot-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div class="visual-slot-tag">Visual Frame 05 · Quiet Vacation With Wife</div>
+          <div class="visual-slot-desc">Dedicated empty 16:9 frame for vacation photo together — calm wealth outside the corporate grind.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHAPTER III: THE 4-STEP FACELESS AI METHOD -->
+    <section id="method">
+      <div class="container reveal">
+        <div class="reading-col" style="text-align: center;">
+          <span class="eyebrow">Chapter III · The Silent Engine</span>
+          <h2 class="section-title">The 4-Step Faceless AI Method</h2>
+          <p class="editorial-lead">
+            No guessing what to sell. No staring at a blank page. No filming yourself. Just four quiet steps executed from your laptop.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <div class="method-num">STEP 01 // DEMAND MINING</div>
+            <h3>AI Prompts for Meta Ad Library Research</h3>
+            <p>
+              Stop inventing products nobody asked for. You get the exact step-by-step AI prompts I use to analyze the Facebook/Meta Ad Library, spot advertisers actively spending money every week, and verify real buyer demand before you build anything.
+            </p>
+            <div class="method-tag">OUTPUT · PROVEN HIGH-DEMAND ANGLES</div>
+          </article>
+
+          <article class="method-card">
+            <div class="method-num">STEP 02 // PRECISION POSITIONING</div>
+            <h3>Choose Your Niche &amp; Lock the Urgent Problem</h3>
+            <p>
+              Once AI surfaces the winning patterns, you choose one focused niche and isolate a single, high-urgency pain point people desperately want solved privately. Introverts win here by going deep and quiet rather than broad and loud.
+            </p>
+            <div class="method-tag">OUTPUT · HIGH-INTENT NICHE TARGET</div>
+          </article>
+
+          <article class="method-card">
+            <div class="method-num">STEP 03 // FACELESS CREATION</div>
+            <h3>Build Your PDF/Ebook With AI (Or Source Externally)</h3>
+            <p>
+              Using structured AI prompt sequences, you transform the chosen problem into a sharp, genuinely helpful PDF, Ebook, audio guide, or digital class in hours — or follow my criteria for acquiring ready-made products externally and packaging them cleanly.
+            </p>
+            <div class="method-tag">OUTPUT · SELLABLE DIGITAL ASSET</div>
+          </article>
+
+          <article class="method-card">
+            <div class="method-num">STEP 04 // AUTOMATED SALES</div>
+            <h3>Faceless Photo or Video Ads With Funneling</h3>
+            <p>
+              Launch clean, non-intrusive image ads or simple faceless video creatives connected to a calm direct-response funnel. Let Meta’s algorithm place your offer in front of buyers around the clock while your identity stays completely private.
+            </p>
+            <div class="method-tag">OUTPUT · 24/7 PRIVATE REVENUE FUNNEL</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CHAPTER IV: FUTURE PACING & LIFESTYLE GALLERY SLOTS -->
+    <section class="section-obsidian">
+      <div class="container reveal">
+        <div class="reading-col prose" style="text-align: center;">
+          <span class="eyebrow">Chapter IV · Imagine Your Days</span>
+          <h2 class="section-title">Enjoying Life With Your Wife in This Economy — Powered by a Simple Ebook</h2>
+          <p>
+            Close your eyes for five seconds and picture what changes when your income comes from a quiet digital asset instead of selling your nervous system to bosses, clients, or social media algorithms.
+          </p>
+          <p>
+            You wake up without an alarm. You share slow mornings, travel peacefully, and protect your wife from the anxiety gripping everyone else in this economy — <strong>without worrying about layoffs, without begging for attention, and without ever pointing a video camera at your face</strong>.
+          </p>
+        </div>
+
+        <div class="visual-grid-3">
+          <div class="visual-slot portrait">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 06 · Couple Travel</div>
+            <div class="visual-slot-desc">Empty portrait frame for slow morning or getaway photo with wife.</div>
+          </div>
+
+          <div class="visual-slot portrait">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 07 · Quiet Freedom</div>
+            <div class="visual-slot-desc">Empty portrait frame for peaceful dinner or scenic moment together.</div>
+          </div>
+
+          <div class="visual-slot portrait">
+            <div class="visual-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="visual-slot-tag">Visual Frame 08 · Unhurried Life</div>
+            <div class="visual-slot-desc">Empty portrait frame for relaxed afternoon lifestyle photo with wife.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CHAPTER V: HONEST MODULAR PHILOSOPHY (EXPLICITLY OUTSIDE FAQ) -->
+    <section id="modular-philosophy">
+      <div class="container reveal">
+        <div class="reading-col" style="text-align: center; margin-bottom: 36px;">
+          <span class="eyebrow">Chapter V · Honest Modular Architecture</span>
+          <h2 class="section-title">This Is a Step-by-Step Modular Ebook — Please Buy Only What You Need</h2>
+        </div>
+
+        <div class="modular-banner">
+          <p>
+            <strong>An honest note before you scroll to checkout:</strong> I hate bloated $997 bundles that force you to pay for tools and trainings you already know. This is designed as a <strong>progressive, modular system</strong> so you stay completely in control of your budget.
+          </p>
+          <p>
+            <strong>If you already know how to run Meta Ads and you do NOT need the Nervous System Relax &amp; Manifesting Audio</strong>, please <strong>buy ONLY the Core Ebook ($27)</strong>. Do not check any add-ons you don’t need. Simply take the step-by-step AI prompt blueprint and put it to work today. And if you feel an add-on would genuinely remove friction for you, select only the pieces that fit where you are right now.
+          </p>
+        </div>
+
+        <div class="modular-grid">
+          <div class="modular-card core">
+            <div class="modular-top">
+              <span class="modular-badge">Core Foundation · Required</span>
+              <span class="modular-price">$27</span>
+            </div>
+            <h3>The Faceless AI Product &amp; Sales Ebook</h3>
+            <p>
+              Complete step-by-step AI prompt playbook: Meta Ad Library demand research, niche &amp; problem selection, creating high-value PDFs/Ebooks with AI (or sourcing externally), and funneling structure. Enough on its own if you already know ads and don’t need nerve audios.
+            </p>
+          </div>
+
+          <div class="modular-card" data-addon-target="addon-meta-guide" role="button" tabindex="0">
+            <div class="modular-top">
+              <span class="modular-badge">Optional Add-On #1</span>
+              <span class="modular-price">+$10</span>
+            </div>
+            <h3>Meta Ads Setup Guide (Videos &amp; Photos)</h3>
+            <p>
+              Only add this if you are new to Meta Ads Manager. Includes visual step-by-step video walkthroughs and photo guides showing how to structure your campaign, set up your ad assets, and launch clean photo/video funnels without guesswork.
+            </p>
+            <div class="modular-action">+ Click to Add to Order</div>
+          </div>
+
+          <div class="modular-card" data-addon-target="addon-nerve-audio" role="button" tabindex="0">
+            <div class="modular-top">
+              <span class="modular-badge">Optional Add-On #2 · 3 Audios</span>
+              <span class="modular-price">+$20</span>
+            </div>
+            <h3>eL Vision Nervous System Trigger Audio Suite</h3>
+            <p>
+              Only add this if overthinking, nervous tension, or past “Law of Attraction burnout” holds you back. Includes <strong>3 specialized 10-minute audio guides (Morning, Afternoon &amp; Night)</strong> designed to calm your nervous system, spark clear ideas, and align manifesting without forcing.
+            </p>
+            <div class="modular-action">+ Click to Add to Order</div>
+          </div>
+
+          <div class="modular-card" data-addon-target="addon-setup-dfy" role="button" tabindex="0">
+            <div class="modular-top">
+              <span class="modular-badge">Optional VIP · 1-Day Service</span>
+              <span class="modular-price">+$200</span>
+            </div>
+            <h3>“Setup By Us” — Done-For-You in 1 Day</h3>
+            <p>
+              Only add this if you want zero technical headache. Within <strong>one working day</strong>, our team builds your Facebook advertising foundation, sets up and verifies your Meta Pixel, and hands everything over 100% ready for advertising.
+            </p>
+            <div class="modular-action">+ Click to Add to Order</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTERACTIVE MODULAR CHECKOUT & 7-DAY GUARANTEE -->
+    <section id="checkout" class="section-obsidian">
+      <div class="container reveal">
+        <div class="reading-col" style="text-align: center; margin-bottom: 38px;">
+          <span class="eyebrow">Build Your Own Access</span>
+          <h2 class="section-title">Select Only What You Need &amp; Start Quietly</h2>
+          <p class="editorial-lead" style="margin-bottom: 0;">
+            Instant digital delivery to your inbox · All prices in USD ($) · 7-Day Return Policy
+          </p>
+        </div>
+
+        <div class="checkout-shell">
+          <!-- Core Item (Always Included) -->
+          <div class="core-item-box">
+            <div class="core-item-head">
+              <div>
+                <div class="nerve-label" style="margin-bottom: 6px;">Included Core Blueprint</div>
+                <div class="core-item-title">The Faceless Introvert AI Blueprint (Step-by-Step Ebook)</div>
+              </div>
+              <div class="core-item-price">$27</div>
+            </div>
+            <ul class="core-bullets">
+              <li>✓ Specific AI Prompts for Meta Ad Library High-Demand Market Research</li>
+              <li>✓ Niche &amp; Urgent-Problem Selection Framework (Zero Guesswork)</li>
+              <li>✓ Step-by-Step AI Prompts to Create Ebooks, PDFs &amp; Digital Products (or Source Externally)</li>
+              <li>✓ Faceless Funneling Architecture for Consistent Daily Sales</li>
+            </ul>
+          </div>
+
+          <!-- Optional Add-Ons -->
+          <div class="addon-list" id="addon-list">
+            <label class="addon-card" for="addon-meta-guide">
+              <input type="checkbox" id="addon-meta-guide" class="addon-checkbox" data-price="10" data-row="sum-row-meta" data-label="Meta Ads Step-by-Step Guide (Videos + Photos)" onchange="window.updateOrderUI && window.updateOrderUI()" />
+              <div class="addon-body">
+                <div class="addon-top">
+                  <span class="addon-title">Add Meta Ads Setup Guide (Videos &amp; Photos)</span>
+                  <span class="addon-price">+$10</span>
+                </div>
+                <p class="addon-desc">
+                  Skip if you already run Meta Ads comfortably. Adds step-by-step video &amp; photo tutorials on setting up Meta Ads Manager and launching converting faceless photo/video creatives.
+                </p>
+              </div>
+            </label>
+
+            <label class="addon-card" for="addon-nerve-audio">
+              <input type="checkbox" id="addon-nerve-audio" class="addon-checkbox" data-price="20" data-row="sum-row-audio" data-label="eL Vision 3-Audio Nervous System Suite (Morning, Afternoon &amp; Night)" onchange="window.updateOrderUI && window.updateOrderUI()" />
+              <div class="addon-body">
+                <div class="addon-top">
+                  <span class="addon-title">Add eL Vision Nervous System Trigger Audios (3 Audios: Morning, Afternoon &amp; Night)</span>
+                  <span class="addon-price">+$20</span>
+                </div>
+                <p class="addon-desc">
+                  Skip if you don’t need nerve-relax manifesting audio. Includes 3 calibrated 10-minute audio sessions — <strong>Morning</strong> (clarity &amp; creative ideas), <strong>Afternoon</strong> (nerve decompression), and <strong>Night</strong> (deep subconscious calm &amp; manifesting alignment without falling apart).
+                </p>
+              </div>
+            </label>
+
+            <label class="addon-card" for="addon-setup-dfy">
+              <input type="checkbox" id="addon-setup-dfy" class="addon-checkbox" data-price="200" data-row="sum-row-dfy" data-label="Setup By Us — 1-Day Done-For-You Meta Ads &amp; Pixel Infrastructure" onchange="window.updateOrderUI && window.updateOrderUI()" />
+              <div class="addon-body">
+                <div class="addon-top">
+                  <span class="addon-title">Add “Setup By Us” — 1-Day Done-For-You Facebook &amp; Pixel Setup</span>
+                  <span class="addon-price">+$200</span>
+                </div>
+                <p class="addon-desc">
+                  Skip if you prefer doing technical setup yourself. Our team handles everything in <strong>one day</strong> — from creating your Facebook ad foundation and installing your Meta Pixel until your system is 100% ready to advertise.
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Live Order Summary -->
+          <div class="summary-box">
+            <div class="summary-label">Your Modular Selection</div>
+            <div class="summary-lines" id="summary-lines">
+              <div class="summary-line">
+                <span>Faceless Introvert AI Blueprint (Ebook)</span>
+                <span>$27.00</span>
+              </div>
+              <div class="summary-line sum-row-addon sum-row-meta">
+                <span>Meta Ads Step-by-Step Guide (Videos + Photos)</span>
+                <span>$10.00</span>
+              </div>
+              <div class="summary-line sum-row-addon sum-row-audio">
+                <span>eL Vision 3-Audio Nervous System Suite (Morning, Afternoon &amp; Night)</span>
+                <span>$20.00</span>
+              </div>
+              <div class="summary-line sum-row-addon sum-row-dfy">
+                <span>Setup By Us — 1-Day Done-For-You Meta Ads &amp; Pixel Infrastructure</span>
+                <span>$200.00</span>
+              </div>
+            </div>
+            <div class="summary-total-row">
+              <span class="summary-total-text">Total Investment (USD)</span>
+              <span class="summary-total-amount" id="checkout-total"><span class="total-num">$27.00</span></span>
+            </div>
+          </div>
+
+          <!-- Customer Inputs -->
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="checkout-email">Email Address (Required for Instant Digital Delivery) *</label>
+              <input type="email" id="checkout-email" class="field-input" autocomplete="email" required />
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="checkout-name">First Name (Optional)</label>
+                <input type="text" id="checkout-name" class="field-input" autocomplete="given-name" />
+              </div>
+              <div>
+                <label class="field-label" for="checkout-wa">WhatsApp Number With Country Code (Optional)</label>
+                <input type="tel" id="checkout-wa" class="field-input" autocomplete="tel" />
+                <div class="field-hint">Recommended if selecting the 1-Day “Setup By Us” (+$200) service.</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="checkout-error" class="error-banner" role="alert">
+            Please enter a valid email address so we can deliver your digital access immediately.
+          </div>
+
+          <button type="button" id="paypal-checkout-btn" class="btn-primary" style="width: 100%; font-size: 1rem;" onclick="handlePayPal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+            </svg>
+            <span id="paypal-btn-text">Complete Secure Checkout via PayPal / Card —<span class="btn-num"> $27.00</span></span>
+          </button>
+
+          <div id="paypal-status-notice" class="status-banner" role="status"></div>
+
+          <p class="checkout-note">
+            Modular reminder: leave all optional boxes unchecked if you only want the $27 AI Ebook. Pay securely via PayPal or Debit/Credit Card without needing a PayPal account.
+          </p>
+        </div>
+
+        <!-- 9. 7-DAY RETURN GUARANTEE -->
+        <div class="guarantee-box">
+          <div class="guarantee-shield" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>7-Day Hassle-Free Return Guarantee</h3>
+            <p>
+              Take the Ebook quietly, read through the AI prompts, and inspect the entire framework at your own pace. If within <strong>7 days</strong> you genuinely feel this system is not right for you, simply write to <a href="mailto:support@elvisiongroup.com" style="color: var(--gold); text-decoration: underline;">support@elvisiongroup.com</a> for a clean, respectful refund — zero drama, zero interrogation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ SECTION -->
+    <section id="faq">
+      <div class="container reveal">
+        <div class="reading-col" style="text-align: center;">
+          <span class="eyebrow">Clarity Before You Decide</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item" data-open="true">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>1. Is this a modular Ebook? Do I need the add-ons, or is the $27 Ebook enough on its own?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  Yes, this is built intentionally as a <strong>step-by-step modular Ebook</strong>. If you already know how to run Meta Ads and you do not need the Nervous System Relax &amp; Manifesting Audio, <strong>please buy ONLY the $27 Ebook</strong>. You will still get the full AI research prompts, niche selection process, AI product creation prompts, and funneling structure. Add-ons exist strictly for those who need extra guidance, nervous system calibration, or done-for-you technical setup.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>2. Do I really never have to show my face or speak on camera?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  Never. Every product format covered — Ebooks, PDFs, guided audios, or structured digital classes — and every ad creative (static image ads or faceless video ads) is designed so you remain 100% private behind the scenes. You do not need followers, personal branding, or camera confidence.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>3. How do the 3 Nervous System Audios ($20 — Morning, Afternoon &amp; Night) work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  Born from the 2018 eL Vision methodology, this add-on gives you <strong>three separate 10-minute audio protocols</strong>: Morning (calm clarity and creative ideas), Afternoon (releasing accumulated nerve tension), and Night (deep subconscious relaxation and manifesting alignment without the “falling apart” stress cycle). Simply put on headphones and press play for 10 minutes.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>4. What is the difference between the $10 Meta Ads Guide and the $200 “Setup By Us” service?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  The <strong>$10 Add-On</strong> gives you step-by-step video and photo tutorials so you can configure Meta Ads and build your photo/video creatives yourself. The <strong>$200 “Setup By Us” Add-On</strong> is our 1-day done-for-you service where our team creates your Facebook advertising foundation, sets up your Meta Pixel, and hands over a verified setup ready to launch ads within one working day.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>5. What if I am completely new to AI or have never created a digital product before?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  You do not need prior copywriting or technical skills. The Ebook walks you through exact copy-and-paste prompts sequentially: first researching proven Meta Ad Library demand, then selecting the niche, then generating the PDF/Ebook step by step (plus how to source external products if you prefer not to build from scratch).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>6. How does the 7-Day Return Policy work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  If within 7 days of your purchase you decide the Ebook or add-ons are not the right fit for you, email <strong>support@elvisiongroup.com</strong> with your order email and we will process your return promptly without hassle. (Note: for the $200 1-Day Setup By Us service, refunds apply before custom setup delivery begins.)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>7. How do I pay and receive my files?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  Checkout runs securely through PayPal (which also accepts Debit and Credit Cards as a guest without requiring a PayPal account). Immediately after payment confirmation, your Ebook and any selected digital add-ons are delivered to your email inbox, and if you chose the $200 1-Day Setup service, our concierge coordinates directly with you via WhatsApp or email.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a href="#" class="brand">
+          <span class="brand-mark">eL</span>
+          <span class="brand-text">eL VISION · QUIET WEALTH</span>
+        </a>
+        <div class="footer-links">
+          <a href="#modular-philosophy">Modular Policy</a>
+          <a href="#checkout">7-Day Return</a>
+          <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          <strong>Transparency &amp; Disclaimer:</strong> Revenue benchmarks referenced on this page reflect personal business results and are not a guarantee of effortless income. Building a faceless digital product business requires disciplined execution, ad testing, and adherence to platform policies. The eL Vision Nervous System audio guides are designed for personal relaxation and mental clarity and do not constitute medical or psychological treatment.
+        </p>
+        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.setAttribute('data-js-active', 'true');
+
+    // 1. Current Year & Scroll Reveal
+    try {
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+      }
+    } catch (e) {
+      console.warn('[Introvert Init] Non-fatal UI init notice:', e);
+    }
+
+    // 2. FAQ Accordion
+    try {
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+
+          document.querySelectorAll('.faq-item').forEach((el) => {
+            el.setAttribute('data-open', 'false');
+            el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    } catch (e) {
+      console.warn('[Introvert FAQ] Accordion notice:', e);
+    }
+
+    // 3. Modular Checkout State & Live USD Calculation
+    const SUPABASE_URL = 'https://nlrgdhpmsittuwiiindq.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scmdkaHBtc2l0dHV3aWlpbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDM2MDUsImV4cCI6MjA4OTgwMzYwNX0.2zDvAe28Ho3BWUZC2Sxk7-PopwW0do2139xelPgEwLo';
+    const PIXEL_ID = '1572796670108871';
+    const WA_CONCIERGE = '62895325633487';
+    const BASE_PRICE = 27;
+
+    const addonCheckboxes = document.querySelectorAll('.addon-checkbox');
+    const totalEl = document.getElementById('checkout-total');
+    const paypalBtn = document.getElementById('paypal-checkout-btn');
+    const paypalBtnText = document.getElementById('paypal-btn-text');
+    const checkoutError = document.getElementById('checkout-error');
+    const statusNotice = document.getElementById('paypal-status-notice');
+
+    function getOrderState() {
+      let total = BASE_PRICE;
+      const items = [{ label: 'Faceless Introvert AI Blueprint (Ebook)', price: BASE_PRICE }];
+      const codes = ['introvert_ebook'];
+
+      addonCheckboxes.forEach((cb) => {
+        const card = cb.closest('.addon-card');
+        const rowClass = cb.getAttribute('data-row');
+        const rowEl = rowClass ? document.querySelector('.' + rowClass) : null;
+        const modularCard = document.querySelector(`.modular-card[data-addon-target="${cb.id}"]`);
+        const modularAction = modularCard ? modularCard.querySelector('.modular-action') : null;
+
+        if (cb.checked) {
+          if (card) card.classList.add('selected');
+          if (rowEl) rowEl.classList.add('visible-row');
+          if (modularCard) modularCard.classList.add('selected');
+          if (modularAction) modularAction.textContent = '✓ Added to Order (Click to Remove)';
+
+          const price = Number(cb.getAttribute('data-price')) || 0;
+          const label = cb.getAttribute('data-label') || 'Add-On';
+          total += price;
+          items.push({ label, price });
+          codes.push(cb.id.replace('addon-', ''));
+        } else {
+          if (card) card.classList.remove('selected');
+          if (rowEl) rowEl.classList.remove('visible-row');
+          if (modularCard) modularCard.classList.remove('selected');
+          if (modularAction) modularAction.textContent = '+ Click to Add to Order';
+        }
+      });
+
+      return { total, items, codes };
+    }
+
+    function formatUsd(val) {
+      return '$' + Number(val).toFixed(2);
+    }
+
+    function updateOrderUI() {
+      const { total, items, codes } = getOrderState();
+      const formattedTotal = formatUsd(total);
+      const totalNumEl = totalEl ? totalEl.querySelector('.total-num') : null;
+      if (totalNumEl) totalNumEl.textContent = formattedTotal;
+      else if (totalEl) totalEl.textContent = formattedTotal;
+
+      if (paypalBtn && !paypalBtn.disabled && paypalBtnText) {
+        const btnNumEl = paypalBtnText.querySelector('.btn-num');
+        if (btnNumEl) btnNumEl.textContent = ' ' + formattedTotal;
+        else paypalBtnText.textContent = `Complete Secure Checkout via PayPal / Card — ${formattedTotal}`;
+      }
+      console.log('[Introvert Checkout] Updated order state:', { total, codes, items });
+    }
+
+    window.updateOrderUI = updateOrderUI;
+
+    addonCheckboxes.forEach((cb) => {
+      cb.addEventListener('change', updateOrderUI);
+      cb.addEventListener('input', updateOrderUI);
+    });
+
+    document.querySelectorAll('.modular-card[data-addon-target]').forEach((card) => {
+      const toggleTarget = () => {
+        const targetId = card.getAttribute('data-addon-target');
+        const checkbox = targetId ? document.getElementById(targetId) : null;
+        if (!checkbox) return;
+        checkbox.checked = !checkbox.checked;
+        updateOrderUI();
+      };
+      card.addEventListener('click', toggleTarget);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleTarget();
+        }
+      });
+    });
+
+    updateOrderUI();
+
+    // 4. Meta CAPI + PayPal Checkout via Supabase Edge Functions
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    function getFbcFbp() {
+      let fbc = getCookie('_fbc');
+      const fbp = getCookie('_fbp');
+      if (!fbc) {
+        const params = new URLSearchParams(window.location.search);
+        const fbclid = params.get('fbclid');
+        if (fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`;
+      }
+      return { fbc, fbp };
+    }
+
+    async function sha256Hex(str) {
+      if (!window.crypto || !window.crypto.subtle || !str) return undefined;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str.trim().toLowerCase()));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function handlePayPal() {
+      const email = document.getElementById('checkout-email').value.trim();
+      const rawName = document.getElementById('checkout-name').value.trim();
+      const rawPhone = document.getElementById('checkout-wa').value.trim();
+
+      if (!email || !email.includes('@')) {
+        checkoutError.classList.add('show');
+        document.getElementById('checkout-email').focus();
+        return;
+      }
+      checkoutError.classList.remove('show');
+
+      const { total, items, codes } = getOrderState();
+      const userName = rawName || email.split('@')[0];
+      const cleanPhone = rawPhone.replace(/[^\d+]/g, '');
+      const productName = `${codes.join('+')} - ${items.map((i) => i.label).join(' + ')}`;
+
+      paypalBtn.disabled = true;
+      paypalBtnText.textContent = 'Connecting securely to PayPal...';
+      statusNotice.classList.remove('show');
+
+      const { fbc, fbp } = getFbcFbp();
+
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'AddPaymentInfo', {
+            content_name: productName,
+            value: total,
+            currency: 'USD'
+          });
+        }
+        const externalId = await sha256Hex(email);
+        await fetch(`${SUPABASE_URL}/functions/v1/capi-universal`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            pixelId: PIXEL_ID,
+            eventName: 'AddPaymentInfo',
+            eventSourceUrl: window.location.href,
+            customData: { content_name: productName, value: total, currency: 'USD' },
+            userData: { fbc, fbp, fn: userName, ph: cleanPhone || undefined, em: email, external_id: externalId }
+          })
+        });
+      } catch (capiErr) {
+        console.warn('AddPaymentInfo CAPI notice:', capiErr);
+      }
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/tripay-create-payment`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            subscriptionType: 'universal',
+            paymentMethod: 'PAYPAL',
+            userName: userName,
+            userEmail: email,
+            phoneNumber: cleanPhone || '0000000000',
+            address: 'Digital',
+            province: 'Digital',
+            kota: 'Digital',
+            kecamatan: 'Digital',
+            kodePos: '00000',
+            amount: total,
+            currency: 'USD',
+            quantity: 1,
+            productName: productName,
+            fbc: fbc,
+            fbp: fbp,
+            pageUrl: window.location.href,
+            returnUrl: window.location.origin + window.location.pathname,
+            cancelUrl: window.location.origin + window.location.pathname + '#checkout'
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success || !data.checkoutUrl) {
+          throw new Error(data.error || 'Unable to initialize PayPal checkout');
+        }
+
+        window.location.href = data.checkoutUrl;
+      } catch (err) {
+        paypalBtn.disabled = false;
+        updateOrderUI();
+        statusNotice.textContent = 'Checkout error: ' + err.message;
+        statusNotice.classList.add('show');
+      }
+    }
+
+    // 5. PayPal Return Capture Handler
+    (async function handlePayPalReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const paypalOrderId = params.get('token');
+      if (!paypalOrderId) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/tripay-callback`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            action: 'CAPTURE_PAYPAL',
+            orderId: paypalOrderId
+          })
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          const waLink = `https://wa.me/${WA_CONCIERGE}?text=${encodeURIComponent('Hi eL Vision team, I just completed my Faceless Introvert AI Blueprint order (PayPal ID: ' + paypalOrderId + ').')}`;
+          statusNotice.innerHTML = `
+            <div style="font-weight: 600; color: var(--gold-soft); margin-bottom: 8px;">Payment Confirmed — Your Order Is Complete</div>
+            <div style="margin-bottom: 14px;">Your digital access is being delivered to your email inbox. If you also selected the 1-Day “Setup By Us” service or need concierge support, message us directly below:</div>
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 12px 22px; font-size: 0.88rem;">Message eL Vision Concierge on WhatsApp →</a>
+          `;
+          statusNotice.classList.add('show');
+          document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (e) {
+        console.warn('PayPal capture return check:', e);
+      }
+    })();
+  </script>
+</body>
+</html>
