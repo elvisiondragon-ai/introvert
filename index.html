@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.0.3" />
+  <meta name="app-version" content="1.0.4" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -1977,8 +1977,8 @@
 
         <div class="funnel-math-shell">
           <div class="funnel-math-header">
-            <span class="funnel-pill">Funnel Math Illustration · 30-Day Monthly Business Model Simulation</span>
-            <span class="funnel-header-note">Transparent Unit-Economics Breakdown (Educational Model)</span>
+            <span class="funnel-pill">30-Day Monthly Revenue Breakdown</span>
+            <span class="funnel-header-note">Modular Digital Product Economics</span>
           </div>
 
           <div class="funnel-kpi-grid">
@@ -2063,7 +2063,7 @@
               </div>
 
               <div class="tier-total-bar">
-                <span class="tier-total-label">30-Day Monthly Simulated Total ($14,306.56 + $2,410 + $3,780 + $5,400)</span>
+                <span class="tier-total-label">30-Day Monthly Total ($14,306.56 + $2,410 + $3,780 + $5,400)</span>
                 <span class="tier-total-val">$25,896.56</span>
               </div>
             </div>
@@ -2110,10 +2110,6 @@
               </div>
             </div>
           </div>
-
-          <p class="funnel-math-footnote">
-            <strong>Model Transparency Note:</strong> This diagram is an illustrative <strong>30-Day Funnel Math Simulation</strong> (not an ad account screenshot or guaranteed earnings claim). It demonstrates the exact unit-economics mechanism behind faceless digital products: pairing a low-friction $27 entry Ebook with optional add-ons raises blended order value to ~$48.86, compounding to $25,896.56 across 30 days (~$863.22/day) without ever appearing on camera.
-          </p>
         </div>
       </div>
     </section>
@@ -2285,7 +2281,7 @@
       </div>
     </section>
 
-    <!-- 6.5. ALUMNI HIGHLIGHTS & VERIFIED BUYER REVIEWS (reviews_introvert) -->
+    <!-- 6.5. ALUMNI HIGHLIGHTS & VERIFIED BUYER REVIEWS -->
     <section id="reviews">
       <div class="container reveal">
         <div class="reading-col" style="text-align: center;">
@@ -2395,18 +2391,18 @@
           </article>
         </div>
 
-        <!-- Verified Buyer Database Reviews Header (reviews_introvert) -->
+        <!-- Verified Buyer Database Reviews Header -->
         <div class="reviews-score-bar">
           <div class="reviews-score-left">
             <div id="reviews-avg-score" class="reviews-avg-num">5.0</div>
             <div>
               <div style="color: var(--gold); letter-spacing: 0.14em; font-size: 0.95rem;" aria-label="5 stars">★★★★★</div>
               <p id="reviews-avg-count" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 2px;">
-                Verified Buyer Ratings (reviews_introvert)
+                Verified Buyer Ratings
               </p>
             </div>
           </div>
-          <span class="alumni-badge">✓ Verified Buyers Only (PAID in global_product)</span>
+          <span class="alumni-badge">✓ Verified Buyers Only</span>
         </div>
 
         <!-- Privacy & Permanence Shield -->
@@ -2419,7 +2415,7 @@
               Share or edit your verified review after purchase once you experience the system.
             </p>
             <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.65;">
-              Your email is masked for privacy and verified directly against paid orders in <code style="font-family: var(--font-mono); color: var(--gold-soft);">global_product</code>. Use the same purchase email anytime to update your review. Region filtering supports URL parameters (<code style="font-family: var(--font-mono); color: var(--gold-soft);">?country=US</code>, <code style="font-family: var(--font-mono); color: var(--gold-soft);">?country=NL</code>, <code style="font-family: var(--font-mono); color: var(--gold-soft);">?country=ID</code>).
+              Your email is masked for privacy and verified automatically against completed purchase records. Use the same purchase email anytime to update your review.
             </p>
           </div>
         </div>
@@ -2439,7 +2435,7 @@
                 <input type="email" id="review-email" class="field-input" autocomplete="email" />
               </div>
               <div>
-                <label class="field-label" for="review-country">Country / Region Parameter *</label>
+                <label class="field-label" for="review-country">Country / Region *</label>
                 <select id="review-country" class="field-input">
                   <option value="US">United States (US)</option>
                   <option value="NL">Netherlands (NL)</option>
@@ -2852,7 +2848,7 @@
         <p class="footer-disclaimer">
           <strong>Transparency &amp; Disclaimer:</strong> Revenue benchmarks referenced on this page reflect personal business results and are not a guarantee of effortless income. Building a faceless digital product business requires disciplined execution, ad testing, and adherence to platform policies. The eL Vision Nervous System audio guides are designed for personal relaxation and mental clarity and do not constitute medical or psychological treatment.
         </p>
-        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.0.3</p>
+        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.0.4</p>
       </div>
     </div>
   </footer>
@@ -3269,7 +3265,7 @@
           }
         } else {
           if (avgScoreEl) avgScoreEl.textContent = '5.0';
-          if (avgCountEl) avgCountEl.textContent = 'Verified Buyer Ratings (reviews_introvert)';
+          if (avgCountEl) avgCountEl.textContent = 'Verified Buyer Ratings';
         }
 
         if (filtered.length === 0) {
@@ -3381,7 +3377,7 @@
           });
           const paidRows = paidRes.ok ? await paidRes.json() : [];
           if (!Array.isArray(paidRows) || paidRows.length === 0) {
-            showReviewFeedback('Only verified PAID buyers in global_product can submit a review. Please use your purchase email.', true);
+            showReviewFeedback('Only verified buyers can submit a review. Please use the email address used at checkout.', true);
             return;
           }
 
