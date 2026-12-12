@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.0.7" />
+  <meta name="app-version" content="1.0.8" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -2417,18 +2417,37 @@
                 Global automated ads compound week by week across 30 days while you sleep, meditate, or spend unhurried time with your wife.
               </p>
 
-              <div class="hourly-chart-wrap" aria-label="30-Day Monthly Funnel Revenue Distribution Chart">
-                <svg viewBox="0 0 360 118" width="100%" height="auto" role="img">
-                  <line x1="16" y1="94" x2="344" y2="94" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-                  <rect x="34" y="42" width="52" height="52" rx="4" fill="rgba(212,175,55,0.5)" stroke="#D4AF37" stroke-width="1" />
-                  <rect x="114" y="34" width="52" height="60" rx="4" fill="rgba(212,175,55,0.65)" stroke="#D4AF37" stroke-width="1" />
-                  <rect x="194" y="26" width="52" height="68" rx="4" fill="rgba(212,175,55,0.8)" stroke="#D4AF37" stroke-width="1" />
-                  <rect x="274" y="18" width="52" height="76" rx="4" fill="#D4AF37" />
-                  <polyline points="60,39 140,31 220,23 300,15" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.85" />
-                  <text x="60" y="110" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">WEEK 1</text>
-                  <text x="140" y="110" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">WEEK 2</text>
-                  <text x="220" y="110" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">WEEK 3</text>
-                  <text x="300" y="110" text-anchor="middle" fill="#E3C76B" font-size="9" font-family="JetBrains Mono, monospace">WEEK 4</text>
+              <div class="hourly-chart-wrap" aria-label="30-Day Daily Revenue Curve Chart">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px; padding:0 4px;">
+                  <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">30-Day Daily Gross Curve</span>
+                  <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--gold-soft);">$25,896.56 (~$863/day)</span>
+                </div>
+                <svg viewBox="0 0 360 148" width="100%" height="auto" role="img">
+                  <defs>
+                    <linearGradient id="curveGoldFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Horizontal Gridlines ($1.5K, $1K, $500, $0) -->
+                  <line x1="16" y1="18" x2="318" y2="18" stroke="rgba(255,255,255,0.10)" stroke-width="1" />
+                  <line x1="16" y1="50" x2="318" y2="50" stroke="rgba(255,255,255,0.10)" stroke-width="1" />
+                  <line x1="16" y1="82" x2="318" y2="82" stroke="rgba(255,255,255,0.10)" stroke-width="1" />
+                  <line x1="16" y1="114" x2="318" y2="114" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 3" />
+                  <!-- Y-Axis Labels -->
+                  <text x="324" y="21" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">$1.5K</text>
+                  <text x="324" y="53" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">$1K</text>
+                  <text x="324" y="85" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">$500</text>
+                  <text x="324" y="117" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">$0</text>
+                  <!-- 30-Day Daily Area & Curve -->
+                  <polygon points="16,114 16,89 26,82 37,87 47,76 58,79 68,69 78,74 89,64 99,71 110,59 120,66 130,54 141,61 151,49 162,57 172,46 182,53 193,42 203,48 214,38 224,44 234,34 245,41 255,31 266,37 276,27 286,33 297,24 307,29 318,21 318,114" fill="url(#curveGoldFill)" />
+                  <polyline points="16,89 26,82 37,87 47,76 58,79 68,69 78,74 89,64 99,71 110,59 120,66 130,54 141,61 151,49 162,57 172,46 182,53 193,42 203,48 214,38 224,44 234,34 245,41 255,31 266,37 276,27 286,33 297,24 307,29 318,21" fill="none" stroke="#F1D57A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                  <circle cx="318" cy="21" r="3.8" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2" />
+                  <!-- X-Axis Labels -->
+                  <text x="16" y="136" text-anchor="start" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">Day 1</text>
+                  <text x="117" y="136" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">Day 10</text>
+                  <text x="217" y="136" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono, monospace">Day 20</text>
+                  <text x="318" y="136" text-anchor="end" fill="#E3C76B" font-size="9" font-family="JetBrains Mono, monospace">Day 30</text>
                 </svg>
               </div>
 
@@ -3362,7 +3381,7 @@
         <p class="footer-disclaimer">
           <strong>Transparency &amp; Disclaimer:</strong> Revenue benchmarks referenced on this page reflect personal business results and are not a guarantee of effortless income. Building a faceless digital product business requires disciplined execution, ad testing, and adherence to platform policies. The eL Vision Nervous System audio guides are designed for personal relaxation and mental clarity and do not constitute medical or psychological treatment.
         </p>
-        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.0.7</p>
+        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.0.8</p>
       </div>
     </div>
   </footer>
