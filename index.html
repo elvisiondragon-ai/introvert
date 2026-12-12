@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.0.5" />
+  <meta name="app-version" content="1.0.6" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -966,6 +966,12 @@
       text-transform: uppercase;
       color: var(--gold-soft);
     }
+    .modular-card.ultimate {
+      grid-column: 1 / -1;
+      border-color: var(--gold);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.14) 0%, rgba(12, 12, 18, 0.98) 100%);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
     .modular-card.core {
       border-color: var(--gold-border);
       background: linear-gradient(160deg, rgba(212, 175, 55, 0.06) 0%, var(--bg-surface) 100%);
@@ -1162,6 +1168,9 @@
     .checkout-shell:has(#addon-setup-dfy:checked) .sum-row-dfy {
       display: flex;
     }
+    .checkout-shell:has(#addon-private-circle:checked) .sum-row-private {
+      display: flex;
+    }
     html:not([data-js-active="true"]) .checkout-shell:has(.addon-checkbox:checked) .total-num,
     html:not([data-js-active="true"]) .checkout-shell:has(.addon-checkbox:checked) .btn-num {
       display: none;
@@ -1172,14 +1181,30 @@
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked) #paypal-btn-text::after { content: " $47.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked) #checkout-total::after { content: "$227.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $227.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-private-circle:checked) #checkout-total::after { content: "$2,027.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,027.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked) #checkout-total::after { content: "$57.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked) #paypal-btn-text::after { content: " $57.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$237.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $237.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$247.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $247.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,037.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,037.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,047.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,047.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,227.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,227.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$257.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $257.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,057.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,057.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,237.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,237.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,247.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,247.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,257.00"; }
+    html:not([data-js-active="true"]) .checkout-shell:has(#addon-meta-guide:checked):has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,257.00"; }
     .summary-line span:last-child {
       font-family: var(--font-mono);
       color: var(--text-primary);
@@ -2885,6 +2910,18 @@
             </p>
             <div class="modular-action">+ Click to Add to Order</div>
           </div>
+
+          <div class="modular-card ultimate" data-addon-target="addon-private-circle" role="button" tabindex="0">
+            <div class="modular-top">
+              <span class="modular-badge">Ultimate Add-On · All-In Mentorship</span>
+              <span class="modular-price">+$2,000/mo</span>
+            </div>
+            <h3>Join The Private Circle — All-In 1-on-1 Execution &amp; Meditation</h3>
+            <p>
+              Everything included: <strong>Private 1-on-1 Call (1× per week)</strong>, <strong>Live Meditation &amp; Nervous System Guidance (1× per week)</strong>, personal help finding the exact niche you are genuinely interested in, building your Meta Ads from 0, and showing you step-by-step how to create high-converting faceless ads. <strong>Honest note:</strong> this only makes sense if you already earn <strong>$20,000+ per month</strong> and want to scale further with less effort and higher efficiency.
+            </p>
+            <div class="modular-action">+ Click to Add to Order</div>
+          </div>
         </div>
 
         <!-- Included Free Bonuses + Value Stack -->
@@ -3018,6 +3055,19 @@
                 </p>
               </div>
             </label>
+
+            <label class="addon-card" for="addon-private-circle" style="border-color: var(--gold-border); background: linear-gradient(155deg, rgba(212, 175, 55, 0.08) 0%, var(--bg-surface) 100%);">
+              <input type="checkbox" id="addon-private-circle" class="addon-checkbox" data-price="2000" data-row="sum-row-private" data-label="Join The Private Circle (All-In Mentorship · $2,000/mo)" onchange="window.updateOrderUI && window.updateOrderUI()" />
+              <div class="addon-body">
+                <div class="addon-top">
+                  <span class="addon-title">Ultimate Add-On: Join The Private Circle (All-In)</span>
+                  <span class="addon-price">+$2,000/mo</span>
+                </div>
+                <p class="addon-desc">
+                  <strong>Private Call 1×/week + Meditation Guidance 1×/week + Niche Discovery + Meta Ads From 0 + Faceless Ads Creation.</strong> Only makes sense if you already earn <strong>$20,000+/month</strong> and want an easier, more efficient way to scale.
+                </p>
+              </div>
+            </label>
           </div>
 
           <!-- Live Order Summary -->
@@ -3039,6 +3089,10 @@
               <div class="summary-line sum-row-addon sum-row-dfy">
                 <span>Setup By Us — 1-Day Done-For-You Meta Ads &amp; Pixel Infrastructure</span>
                 <span>$200.00</span>
+              </div>
+              <div class="summary-line sum-row-addon sum-row-private">
+                <span>Join The Private Circle (All-In Mentorship · $2,000/mo)</span>
+                <span>$2,000.00</span>
               </div>
             </div>
             <div class="summary-total-row">
@@ -3201,7 +3255,21 @@
             <div class="faq-answer">
               <div class="faq-answer-inner">
                 <div class="faq-answer-body">
-                  Checkout runs securely through PayPal (which also accepts Debit and Credit Cards as a guest without requiring a PayPal account). Immediately after payment confirmation, your Ebook and any selected digital add-ons are delivered to your email inbox, and if you chose the $200 1-Day Setup service, our concierge coordinates directly with you via WhatsApp or email.
+                  Checkout runs securely through PayPal (which also accepts Debit and Credit Cards as a guest without requiring a PayPal account). Immediately after payment confirmation, your Ebook and any selected digital add-ons are delivered to your email inbox, and if you chose the $200 1-Day Setup service or the $2,000/month Private Circle, our concierge coordinates directly with you via WhatsApp or email.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>8. Who is the $2,000/month “Join The Private Circle” Ultimate Add-On for?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-body">
+                  It is our all-in 1-on-1 mentorship tier including <strong>1×/week Private Call</strong>, <strong>1×/week Meditation &amp; Nervous System Guidance</strong>, personal help finding a niche you genuinely enjoy, building Meta Ads from 0, and creating faceless ads. Honestly, this only makes financial sense if you already earn <strong>$20,000+ per month</strong> and want a calmer, faster, more efficient way to scale.
                 </div>
               </div>
             </div>
@@ -3229,7 +3297,7 @@
         <p class="footer-disclaimer">
           <strong>Transparency &amp; Disclaimer:</strong> Revenue benchmarks referenced on this page reflect personal business results and are not a guarantee of effortless income. Building a faceless digital product business requires disciplined execution, ad testing, and adherence to platform policies. The eL Vision Nervous System audio guides are designed for personal relaxation and mental clarity and do not constitute medical or psychological treatment.
         </p>
-        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.0.5</p>
+        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.0.6</p>
       </div>
     </div>
   </footer>
@@ -3331,7 +3399,7 @@
     }
 
     function formatUsd(val) {
-      return '$' + Number(val).toFixed(2);
+      return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function updateOrderUI() {
