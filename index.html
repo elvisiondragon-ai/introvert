@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.1.2" />
+  <meta name="app-version" content="1.1.3" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -2238,6 +2238,83 @@
         padding: 20px 18px;
       }
     }
+    /* Payment Card Logos & Trust Badges + Simple Footer */
+    .payment-trust-wrap {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+    .card-logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-width: 50px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .card-badge.amex { background: #2671b9; border-color: rgba(255, 255, 255, 0.22); }
+    .card-badge.mc { background: #141418; border-color: rgba(255, 255, 255, 0.18); }
+    .trust-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .trust-pill svg {
+      flex-shrink: 0;
+    }
+    footer.footer-simple {
+      padding: 36px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      background: #060608;
+    }
+    .footer-simple-inner {
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    .footer-simple-copy {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .footer-simple-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .footer-simple-links a:hover {
+      color: var(--gold);
+    }
   </style>
 </head>
 <body>
@@ -3331,6 +3408,47 @@
           <p class="checkout-note">
             Modular reminder: leave all optional boxes unchecked if you only want the $27 AI Ebook. Pay securely via PayPal or Debit/Credit Card without needing a PayPal account.
           </p>
+
+          <div class="payment-trust-wrap" aria-label="Accepted payment cards and security badges">
+            <div class="card-logos-row">
+              <span class="card-badge" title="Visa">
+                <svg width="36" height="12" viewBox="0 0 48 16" fill="none" aria-hidden="true">
+                  <text x="24" y="13" text-anchor="middle" fill="#1A1F71" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="14" letter-spacing="0.5">VISA</text>
+                </svg>
+              </span>
+              <span class="card-badge mc" title="Mastercard">
+                <svg width="32" height="20" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+                  <circle cx="13" cy="11" r="8" fill="#EB001B"/>
+                  <circle cx="23" cy="11" r="8" fill="#F79E1B" fill-opacity="0.9"/>
+                </svg>
+              </span>
+              <span class="card-badge amex" title="American Express">
+                <svg width="38" height="14" viewBox="0 0 44 16" fill="none" aria-hidden="true">
+                  <text x="22" y="11.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.6">AMEX</text>
+                </svg>
+              </span>
+              <span class="card-badge" title="Discover">
+                <svg width="46" height="14" viewBox="0 0 56 16" fill="none" aria-hidden="true">
+                  <text x="28" y="11.5" text-anchor="middle" fill="#111111" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4">DISCOVER</text>
+                  <rect x="0" y="14" width="56" height="2" fill="#FF6000"/>
+                </svg>
+              </span>
+            </div>
+            <div class="trust-badges-row">
+              <span class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                SSL SECURE SHOPPING
+              </span>
+              <span class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                SAFE SITE VERIFIED
+              </span>
+              <span class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                PRIVACY PROTECTED
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- 9. 7-DAY RETURN GUARANTEE -->
@@ -3502,24 +3620,12 @@
 
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-top">
-        <a href="#" class="brand">
-          <span class="brand-mark">eL</span>
-          <span class="brand-text">eL VISION · QUIET WEALTH</span>
-        </a>
-        <div class="footer-links">
-          <a href="#modular-philosophy">Modular Policy</a>
-          <a href="#checkout">7-Day Return</a>
-          <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-disclaimer">
-          <strong>Transparency &amp; Disclaimer:</strong> Revenue benchmarks referenced on this page reflect personal business results and are not a guarantee of effortless income. Building a faceless digital product business requires disciplined execution, ad testing, and adherence to platform policies. The eL Vision Nervous System audio guides are designed for personal relaxation and mental clarity and do not constitute medical or psychological treatment.
-        </p>
-        <p>&copy; <span id="current-year"></span> eL Vision Group. All rights reserved. · v1.1.2</p>
+  <footer class="footer-simple">
+    <div class="container footer-simple-inner">
+      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.3</p>
+      <div class="footer-simple-links">
+        <a href="#faq">Terms &amp; Policies</a>
+        <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
       </div>
     </div>
   </footer>
