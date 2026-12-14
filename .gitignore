@@ -1,3 +1,7 @@
 .DS_Store
 .wrangler/
 node_modules/
+pdf/
+competitor_research/
+REPORT/
+ig_carousels/
