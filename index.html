@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.1.6" />
+  <meta name="app-version" content="1.1.7" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -2323,6 +2323,76 @@
     .footer-simple-links a:hover {
       color: var(--gold);
     }
+    /* Who I Am Founder Section */
+    .founder-card {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.06) 0%, #0b0b0f 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .founder-photo-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .founder-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .founder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .founder-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .founder-ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-border);
+      background: rgba(212, 175, 55, 0.12);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .founder-ig-btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold);
+    }
+    @media (max-width: 820px) {
+      .founder-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px 18px;
+        gap: 22px;
+      }
+      .founder-photo-wrap {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2715,6 +2785,37 @@
           </div>
           <div class="visual-slot-tag">Visual Frame 05 · Quiet Vacation With Wife</div>
           <div class="visual-slot-desc">Dedicated empty 16:9 frame for vacation photo together — calm wealth outside the corporate grind.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5. WHO I AM · FOUNDER -->
+    <section id="who-i-am">
+      <div class="container reveal">
+        <div class="founder-card">
+          <div class="founder-photo-wrap">
+            <img class="founder-photo" src="founder.webp" width="720" height="720" decoding="async" alt="Founder eL Rey Zandra — Businessman, Freediver &amp; Meditation Practitioner" />
+          </div>
+          <div class="prose">
+            <span class="eyebrow">Who I Am · El Rey Zandra</span>
+            <h2 class="section-title" style="margin-bottom: 10px;">A Businessman Living Under Peaceful Pressure</h2>
+            <div class="founder-tags">
+              <span class="founder-tag">Businessman Community</span>
+              <span class="founder-tag">Freediving</span>
+              <span class="founder-tag">Deep Meditation</span>
+              <span class="founder-tag">AI Builder</span>
+            </div>
+            <p>
+              I am a businessman and lead a private <strong>businessman community</strong> built around quiet, high-leverage execution. Outside of business, my deepest passions are <strong>freediving and meditation</strong> — because all kinds of <em>peaceful pressure</em> are what my daily life is about.
+            </p>
+            <p>
+              Deep underwater or in silent meditation, panic burns your oxygen in seconds; only calm control lets you go deeper. Business works the exact same way. <strong>This AI world is truly what I have been waiting for and preparing for over decades.</strong> We are finally standing at what may be the pinnacle of human evolution — where a calm mind paired with AI can build real freedom without ever compromising peace.
+            </p>
+            <a class="founder-ig-btn" href="https://www.instagram.com/elreyzandra" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Follow Me on Instagram · @elreyzandra →
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -3509,7 +3610,7 @@
 
   <footer class="footer-simple">
     <div class="container footer-simple-inner">
-      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.6</p>
+      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.7</p>
       <div class="footer-simple-links">
         <a href="#faq">Terms &amp; Policies</a>
         <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
