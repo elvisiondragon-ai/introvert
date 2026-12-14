@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.1.5" />
+  <meta name="app-version" content="1.1.6" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -2359,14 +2359,14 @@
     <!-- 1. HERO SECTION -->
     <section class="hero">
       <div class="container reveal">
-        <div class="hero-badge">FOR INTROVERTS BUILDING PRIVACY-FIRST INCOME IN A FRAGILE ECONOMY</div>
-        <h1 class="hero-title">
+        <div class="hero-badge" id="hero-badge">FOR INTROVERTS BUILDING PRIVACY-FIRST INCOME IN A FRAGILE ECONOMY</div>
+        <h1 class="hero-title" id="hero-title">
           How an Introvert Generates $25,896.56/Month With Simple AI Digital Products — Without Ever Showing His Face on Camera.
         </h1>
-        <p class="hero-gold-line">
+        <p class="hero-gold-line" id="hero-gold-line">
           “Even love requires money — because watching your wife, your kids, or your aging parents carry silent financial worry breaks a man from the inside.”
         </p>
-        <p class="hero-desc">
+        <p class="hero-desc" id="hero-desc">
           Look around at today’s economy. Careers are being replaced overnight, bills climb faster than paychecks, and good people are quietly pushed to the edge — some working 12-hour shifts until the people they love feel abandoned, others losing love because empty pockets create unbearable pressure. <strong>In this AI era, you no longer have to choose between being broke or selling your soul on camera.</strong> As an AI developer gifted with this opportunity, I built this step-by-step faceless system to help as many quiet, hardworking people as possible build real digital income — and reclaim their time, dignity, and peace.
         </p>
 
@@ -2405,7 +2405,7 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#checkout" class="btn-primary">Get Instant Access + 5 PDF Bonuses — $27</a>
+          <a href="#checkout" id="hero-cta-primary" class="btn-primary">Get Instant Access + 5 PDF Bonuses — $27</a>
           <a href="#origin-story" class="btn-secondary">Read My 17-Year Story ↓</a>
         </div>
         <div class="hero-meta">
@@ -3509,7 +3509,7 @@
 
   <footer class="footer-simple">
     <div class="container footer-simple-inner">
-      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.5</p>
+      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.6</p>
       <div class="footer-simple-links">
         <a href="#faq">Terms &amp; Policies</a>
         <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
@@ -4125,6 +4125,57 @@
 
       renderRegionPills();
       fetchIntrovertReviews();
+    })();
+
+    // 7. Dynamic 1-Avatar / 1-Desire Hero Angle (?angle=wife|kids|parents|comeback)
+    (function applyDynamicHeroAngle() {
+      try {
+        const angle = (new URLSearchParams(window.location.search).get('angle') || '').trim().toLowerCase();
+        const ANGLES = {
+          wife: {
+            badge: 'FOR MEN TIRED OF HIDING FINANCIAL STRESS FROM THE WOMAN THEY LOVE',
+            title: 'Stop Making Her Wait — Take Her Out &amp; Travel Without Checking Your Bank Balance.',
+            quote: '“She never asked to be rich. She is just exhausted from watching you drown in silent stress every month — while you keep delaying your way out.”',
+            desc: 'You do not need to dance on camera or work 12-hour shifts to protect her peace. As an AI developer gifted with this opportunity, I built this step-by-step faceless AI blueprint so you can research proven demand, build a calm digital product behind closed doors, and buy back unhurried mornings together.',
+            cta: 'Protect Her Peace — Start Quietly ($27)'
+          },
+          kids: {
+            badge: 'FOR PARENTS WHO REFUSE TO KEEP SAYING “MAYBE NEXT MONTH”',
+            title: 'Never Swallow That Lump in Your Throat or Say “Maybe Next Month” to Your Kids Again.',
+            quote: '“Their childhood does not wait for you to feel ready. Every week you procrastinate is another memory you never get back.”',
+            desc: 'Stop missing their childhood in exhausting shifts or stalling every time they look up with hope. In this AI era, one focused niche and one faceless digital product can build steady background income — so you stay present at the table and say “yes” calmly.',
+            cta: 'Be Present For Them — Get Instant Access ($27)'
+          },
+          parents: {
+            badge: 'FOR CHILDREN PROTECTING AGING PARENTS BEFORE IT IS TOO LATE',
+            title: 'Give Your Aging Parents Quiet Dignity &amp; Care — Before Time Runs Out.',
+            quote: '“The most expensive regret in life is finally having the money — when the people you wanted to protect are no longer here.”',
+            desc: 'Lying awake at 2 AM worrying how to cover sudden medical bills breaks you from the inside. Use this quiet, 100% faceless AI product &amp; Meta Ads system to build a calm second income stream from your room — without ever showing your face on camera.',
+            cta: 'Protect Your Parents — Start Today ($27)'
+          },
+          comeback: {
+            badge: 'FOR THE MAN WHO REFUSES TO LOSE LOVE TO EMPTY POCKETS OR 12-HOUR SHIFTS',
+            title: 'No More Losing Love to Empty Pockets — Or 12-Hour Shifts That Leave Her Alone.',
+            quote: '“Rebuild your dignity in silence. Let AI handle the research and product creation while you reclaim both your income and your presence.”',
+            desc: 'Whether financial pressure broke your last relationship or an exhausting job stole every hour of your day, this AI era gives you a quiet way back. Build 1 aligned digital product behind closed doors, run structured paid ads, and take back control.',
+            cta: 'Rebuild In Silence — Get The Blueprint ($27)'
+          }
+        };
+        const cfg = ANGLES[angle];
+        if (!cfg) return;
+        const badgeEl = document.getElementById('hero-badge');
+        const titleEl = document.getElementById('hero-title');
+        const quoteEl = document.getElementById('hero-gold-line');
+        const descEl = document.getElementById('hero-desc');
+        const ctaEl = document.getElementById('hero-cta-primary');
+        if (badgeEl) badgeEl.textContent = cfg.badge;
+        if (titleEl) titleEl.innerHTML = cfg.title;
+        if (quoteEl) quoteEl.textContent = cfg.quote;
+        if (descEl) descEl.innerHTML = cfg.desc;
+        if (ctaEl) ctaEl.textContent = cfg.cta;
+      } catch (e) {
+        console.warn('[Introvert Angle] Non-fatal notice:', e);
+      }
     })();
   </script>
 </body>
