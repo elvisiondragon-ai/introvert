@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.1.8" />
+  <meta name="app-version" content="1.1.9" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -3602,7 +3602,7 @@
 
   <footer class="footer-simple">
     <div class="container footer-simple-inner">
-      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.8</p>
+      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.1.9</p>
       <div class="footer-simple-links">
         <a href="#faq">Terms &amp; Policies</a>
         <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
@@ -3790,6 +3790,10 @@
       const userName = rawName || email.split('@')[0];
       const cleanPhone = rawPhone.replace(/[^\d+]/g, '');
       const productName = `${codes.join('+')} - ${items.map((i) => i.label).join(' + ')}`;
+      try {
+        const hasAddons = codes.some((c) => c === 'nerve-audio' || c === 'setup-dfy' || c === 'private-circle');
+        localStorage.setItem('iw_last_order_all_in', hasAddons ? '1' : '0');
+      } catch (_) {}
 
       paypalBtn.disabled = true;
       paypalBtnText.textContent = 'Connecting securely to PayPal...';
@@ -3888,11 +3892,22 @@
         });
         const result = await res.json();
         if (res.ok && result.success) {
+          let isAllIn = false;
+          try { isAllIn = localStorage.getItem('iw_last_order_all_in') === '1'; } catch (_) {}
+          const driveLink = isAllIn
+            ? 'https://drive.google.com/drive/folders/1NGN6H6X1I7YRq7xblAh89Bzu3BIgAK0N?usp=share_link'
+            : 'https://drive.google.com/drive/folders/1Uf2MRAdtJzZq-RFqx5L5rvdYcIMqFv9s?usp=share_link';
+          const accessLabel = isAllIn
+            ? 'Open Your All-In-One Folder (PDFs + Audios) →'
+            : 'Open Your PDF Blueprint + 5 Bonuses Folder →';
           const waLink = `https://wa.me/${WA_CONCIERGE}?text=${encodeURIComponent('Hi eL Vision team, I just completed my Faceless Introvert AI Blueprint order (PayPal ID: ' + paypalOrderId + ').')}`;
           statusNotice.innerHTML = `
             <div style="font-weight: 600; color: var(--gold-soft); margin-bottom: 8px;">Payment Confirmed — Your Order Is Complete</div>
-            <div style="margin-bottom: 14px;">Your digital access is being delivered to your email inbox. If you also selected the All-In Done-For-You Setup or need concierge support, message us directly below:</div>
-            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 12px 22px; font-size: 0.88rem;">Message eL Vision Concierge on WhatsApp →</a>
+            <div style="margin-bottom: 14px;">Your digital access has been sent to your email inbox and unlocked immediately below:</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="${driveLink}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 12px 22px; font-size: 0.88rem;">${accessLabel}</a>
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 12px 20px; font-size: 0.86rem;">Message eL Vision Concierge (24h Support) →</a>
+            </div>
           `;
           statusNotice.classList.add('show');
           document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
