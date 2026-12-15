@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.2.4" />
+  <meta name="app-version" content="1.2.5" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -1168,9 +1168,6 @@
     .summary-line.sum-row-addon.visible-row {
       display: flex;
     }
-    .checkout-shell:has(#addon-nerve-audio:checked) .sum-row-audio {
-      display: flex;
-    }
     .checkout-shell:has(#addon-setup-dfy:checked) .sum-row-dfy {
       display: flex;
     }
@@ -1181,20 +1178,12 @@
     html:not([data-js-active="true"]) .checkout-shell:has(.addon-checkbox:checked) .btn-num {
       display: none;
     }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked) #checkout-total::after { content: "$47.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked) #paypal-btn-text::after { content: " $47.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked) #checkout-total::after { content: "$277.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $277.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-private-circle:checked) #checkout-total::after { content: "$2,027.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,027.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #checkout-total::after { content: "$297.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked) #paypal-btn-text::after { content: " $297.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,047.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,047.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,277.00"; }
     html:not([data-js-active="true"]) .checkout-shell:has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,277.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #checkout-total::after { content: "$2,297.00"; }
-    html:not([data-js-active="true"]) .checkout-shell:has(#addon-nerve-audio:checked):has(#addon-setup-dfy:checked):has(#addon-private-circle:checked) #paypal-btn-text::after { content: " $2,297.00"; }
     .summary-line span:last-child {
       font-family: var(--font-mono);
       color: var(--text-primary);
@@ -2503,8 +2492,8 @@
             </div>
             <ul class="companion-list">
               <li>✓ 40-Page Introvert Wealth Quiet Blueprint</li>
+              <li>✓ 3 Nervous System Audios (<del style="opacity:0.55;">$20</del> Included FREE)</li>
               <li>✓ 5 Free Bonus PDFs (Guides, Ideas &amp; Optional Canva Mockups)</li>
-              <li>✓ Modular Add-Ons Only If You Need Them</li>
               <li>✓ 7-Day No-Drama Return Guarantee</li>
             </ul>
           </div>
@@ -3212,16 +3201,15 @@
             </p>
           </div>
 
-          <div class="modular-card" data-addon-target="addon-nerve-audio" role="button" tabindex="0">
+          <div class="modular-card core">
             <div class="modular-top">
-              <span class="modular-badge">Optional Add-On #1 · 3 Audios</span>
-              <span class="modular-price">+$20</span>
+              <span class="modular-badge">Now Included FREE in $27 · 3 Audios</span>
+              <span class="modular-price"><del style="opacity:0.45; font-size:0.85em; margin-right:6px;">+$20</del>INCLUDED</span>
             </div>
             <h3>eL Vision Nervous System Trigger Audio Suite</h3>
             <p>
-              Only add this if overthinking, nervous tension, or past “Law of Attraction burnout” holds you back. Includes <strong>3 specialized 10-minute audio guides (Morning, Afternoon &amp; Night)</strong> designed to calm your nervous system, spark clear ideas, and align manifesting without forcing.
+              Previously a separate +$20 add-on — now <strong>included free inside the $27 Core Blueprint</strong>. Includes <strong>3 specialized 10-minute audio guides (Morning, Afternoon &amp; Night)</strong> designed to calm your nervous system, spark clear ideas, and align manifesting without forcing.
             </p>
-            <div class="modular-action">+ Click to Add to Order</div>
           </div>
 
           <div class="modular-card" data-addon-target="addon-setup-dfy" role="button" tabindex="0">
@@ -3334,6 +3322,7 @@
             </div>
             <ul class="core-bullets">
               <li>✓ <strong>Core Flagship PDF:</strong> Introvert Wealth — The Quiet Blueprint (AI Research, Prompts, Landing Page, Stripe/PayPal &amp; Meta Ads A–Z)</li>
+              <li>✓ <strong>3 Nervous System Trigger Audios (<del style="opacity:0.55;">$20</del> Included FREE):</strong> Morning, Afternoon &amp; Night 10-minute audio guides</li>
               <li>✓ <strong>Bonus 01 PDF:</strong> Faceless Digital Marketing Starter Guide (Introvert Wealth Edition)</li>
               <li>✓ <strong>Bonus 02 PDF:</strong> 500 Digital Product Ideas Vault</li>
               <li>✓ <strong>Bonus 03 PDF:</strong> The Ultimate Faceless Marketing Guide</li>
@@ -3344,19 +3333,6 @@
 
           <!-- Optional Add-Ons -->
           <div class="addon-list" id="addon-list">
-            <label class="addon-card" for="addon-nerve-audio">
-              <input type="checkbox" id="addon-nerve-audio" class="addon-checkbox" data-price="20" data-row="sum-row-audio" data-label="eL Vision 3-Audio Nervous System Suite (Morning, Afternoon &amp; Night)" onchange="window.updateOrderUI && window.updateOrderUI()" />
-              <div class="addon-body">
-                <div class="addon-top">
-                  <span class="addon-title">Add eL Vision Nervous System Trigger Audios (3 Audios: Morning, Afternoon &amp; Night)</span>
-                  <span class="addon-price">+$20</span>
-                </div>
-                <p class="addon-desc">
-                  Skip if you don’t need nerve-relax manifesting audio. Includes 3 calibrated 10-minute audio sessions — <strong>Morning</strong> (clarity &amp; creative ideas), <strong>Afternoon</strong> (nerve decompression), and <strong>Night</strong> (deep subconscious calm &amp; manifesting alignment without falling apart).
-                </p>
-              </div>
-            </label>
-
             <label class="addon-card" for="addon-setup-dfy">
               <input type="checkbox" id="addon-setup-dfy" class="addon-checkbox" data-price="250" data-row="sum-row-dfy" data-label="All-In Done-For-You Setup (Meta + Pixel + Cloudflare LP + Stripe/PayPal · One-Time)" onchange="window.updateOrderUI && window.updateOrderUI()" />
               <div class="addon-body">
@@ -3389,12 +3365,8 @@
             <div class="summary-label">Your Modular Selection</div>
             <div class="summary-lines" id="summary-lines">
               <div class="summary-line">
-                <span>Introvert Wealth Quiet Blueprint + 5 PDF Bonuses</span>
+                <span>Introvert Wealth Quiet Blueprint + 3 Audios + 5 PDF Bonuses</span>
                 <span>$27.00</span>
-              </div>
-              <div class="summary-line sum-row-addon sum-row-audio">
-                <span>eL Vision 3-Audio Nervous System Suite (Morning, Afternoon &amp; Night)</span>
-                <span>$20.00</span>
               </div>
               <div class="summary-line sum-row-addon sum-row-dfy">
                 <span>All-In Done-For-You Setup (Meta + Cloudflare LP + Stripe/PayPal)</span>
@@ -3516,13 +3488,13 @@
         <div class="faq-list" id="faq-list">
           <div class="faq-item" data-open="true">
             <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>1. Is this a modular Ebook? Do I need the add-ons, or is the $27 Ebook enough on its own?</span>
+              <span>1. Is the $27 Core Blueprint enough on its own, or do I need the add-ons?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
                 <div class="faq-answer-body">
-                  Yes, this is built intentionally as a <strong>step-by-step modular Ebook</strong>. If you already know how to run Meta Ads and you do not need the Nervous System Relax &amp; Manifesting Audio, <strong>please buy ONLY the $27 Ebook</strong>. You will still get the full AI research prompts, niche selection process, AI product creation prompts, and funneling structure. Add-ons exist strictly for those who need extra guidance, nervous system calibration, or done-for-you technical setup.
+                  The <strong>$27 Core Blueprint</strong> is completely self-sufficient — it now includes the 40-page AI Prompt Blueprint, all 5 Free Bonus PDFs, <strong>and the 3 Nervous System Reset Audios (<del>$20</del> included free)</strong>. The optional $250 Done-For-You Setup and $2,000/mo Private Circle exist strictly for those who want hands-off technical setup or 1-on-1 mentorship.
                 </div>
               </div>
             </div>
@@ -3544,7 +3516,7 @@
 
           <div class="faq-item" data-open="false">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>3. How do the 3 Nervous System Audios ($20 — Morning, Afternoon &amp; Night) work?</span>
+              <span>3. How do the 3 Nervous System Audios (Included Free — Morning, Afternoon &amp; Night) work?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
@@ -3661,7 +3633,7 @@
 
   <footer class="footer-simple">
     <div class="container footer-simple-inner">
-      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.2.4</p>
+      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.2.5</p>
       <div class="footer-simple-links">
         <a href="#faq">Terms &amp; Policies</a>
         <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
@@ -3951,14 +3923,8 @@
         });
         const result = await res.json();
         if (res.ok && result.success) {
-          let isAllIn = false;
-          try { isAllIn = localStorage.getItem('iw_last_order_all_in') === '1'; } catch (_) {}
-          const driveLink = isAllIn
-            ? 'https://drive.google.com/drive/folders/1NGN6H6X1I7YRq7xblAh89Bzu3BIgAK0N?usp=share_link'
-            : 'https://drive.google.com/drive/folders/1Uf2MRAdtJzZq-RFqx5L5rvdYcIMqFv9s?usp=share_link';
-          const accessLabel = isAllIn
-            ? 'Open Your All-In-One Folder (PDFs + Audios) →'
-            : 'Open Your PDF Blueprint + 5 Bonuses Folder →';
+          const driveLink = 'https://drive.google.com/drive/folders/1NGN6H6X1I7YRq7xblAh89Bzu3BIgAK0N?usp=share_link';
+          const accessLabel = 'Open Your Blueprint, 3 Audios & 5 Bonuses Folder →';
           const waLink = `https://wa.me/${WA_CONCIERGE}?text=${encodeURIComponent('Hi eL Vision team, I just completed my Faceless Introvert AI Blueprint order (PayPal ID: ' + paypalOrderId + ').')}`;
           statusNotice.innerHTML = `
             <div style="font-weight: 600; color: var(--gold-soft); margin-bottom: 8px;">Payment Confirmed — Your Order Is Complete</div>
