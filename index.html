@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.2.6" />
+  <meta name="app-version" content="1.2.7" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>eL Vision · Quiet Wealth — Faceless AI Digital Products for Introverts</title>
   <meta name="description" content="How an introvert generates $25,896.56/month with simple AI-crafted digital products without ever showing his face on camera. Built on the 2018 eL Vision Nervous System Method." />
@@ -13,6 +13,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Meta Pixel Code -->
+  <div id="sp-toast" class="sp-toast" role="status" aria-live="polite">
+    <span class="sp-dot" aria-hidden="true"></span>
+    <div class="sp-content">
+      <div><strong id="sp-buyer">dan***@gmail.com</strong> (<span id="sp-loc">Austin, US</span>)</div>
+      <div>Purchased <span id="sp-item" class="sp-product">Quiet Blueprint + 3 Audios ($27)</span></div>
+      <div id="sp-time" class="sp-meta">Just now · Verified Order</div>
+    </div>
+    <button type="button" id="sp-close" class="sp-close" aria-label="Close notification">&times;</button>
+  </div>
+
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -2391,6 +2401,84 @@
         margin: 0 auto;
       }
     }
+    /* Social Proof Purchase Toast (30s interval) */
+    .sp-toast {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 95;
+      max-width: 340px;
+      width: calc(100% - 36px);
+      background: rgba(12, 12, 16, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 10px;
+      padding: 12px 32px 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .sp-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .sp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .sp-content {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .sp-content strong {
+      color: #FFFFFF;
+    }
+    .sp-product {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+    .sp-meta {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .sp-close {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .sp-close:hover {
+      color: #FFFFFF;
+    }
+    @media (max-width: 600px) {
+      .sp-toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-width: none;
+      }
+    }
     .founder-quote-frame {
       max-width: 520px;
       margin: 28px auto 0;
@@ -3633,13 +3721,23 @@
 
   <footer class="footer-simple">
     <div class="container footer-simple-inner">
-      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.2.6</p>
+      <p class="footer-simple-copy">Copyrights <span id="current-year"></span> | Introvert Wealth · v1.2.7</p>
       <div class="footer-simple-links">
         <a href="#faq">Terms &amp; Policies</a>
         <a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a>
       </div>
     </div>
   </footer>
+
+  <div id="sp-toast" class="sp-toast" role="status" aria-live="polite">
+    <span class="sp-dot" aria-hidden="true"></span>
+    <div class="sp-content">
+      <div><strong id="sp-buyer">dan***@gmail.com</strong> (<span id="sp-loc">Austin, US</span>)</div>
+      <div>Purchased <span id="sp-item" class="sp-product">Quiet Blueprint + 3 Audios ($27)</span></div>
+      <div id="sp-time" class="sp-meta">Just now · Verified Order</div>
+    </div>
+    <button type="button" id="sp-close" class="sp-close" aria-label="Close notification">&times;</button>
+  </div>
 
   <script>
     document.documentElement.setAttribute('data-js-active', 'true');
@@ -4308,6 +4406,64 @@
         if (ctaEl) ctaEl.textContent = cfg.cta;
       } catch (e) {
         console.warn('[Introvert Angle] Non-fatal notice:', e);
+      }
+    })();
+
+    // 8. Social Proof Purchase Toast (Every 30s, Masked Email, Excludes 1:1 Private Circle)
+    (function initSocialProofToast() {
+      try {
+        const toast = document.getElementById('sp-toast');
+        const buyerEl = document.getElementById('sp-buyer');
+        const locEl = document.getElementById('sp-loc');
+        const itemEl = document.getElementById('sp-item');
+        const timeEl = document.getElementById('sp-time');
+        const closeBtn = document.getElementById('sp-close');
+        if (!toast || !buyerEl || !locEl || !itemEl || !timeEl) return;
+
+        const EVENTS = [
+          { email: 'dan***@gmail.com', loc: 'Austin, US', item: 'Quiet Blueprint + 3 Audios ($27)', time: 'Just now' },
+          { email: 'bra***@ziggo.nl', loc: 'Utrecht, NL', item: 'Quiet Blueprint + 3 Audios ($27)', time: '14 minutes ago' },
+          { email: 'oli***@gmail.com', loc: 'Manchester, UK', item: 'Blueprint + Done-For-You Setup ($277)', time: '1 hour ago' },
+          { email: 'luc***@gmail.com', loc: 'Toronto, CA', item: 'Quiet Blueprint + 3 Audios ($27)', time: '1 hour ago' },
+          { email: 'sop***@yahoo.com', loc: 'Chicago, US', item: 'Quiet Blueprint + 3 Audios ($27)', time: '2 hours ago' },
+          { email: 'lia***@gmail.com', loc: 'Melbourne, AU', item: 'Quiet Blueprint + 3 Audios ($27)', time: '2 hours ago' },
+          { email: 'san***@gmail.com', loc: 'Haarlem, NL', item: 'Blueprint + Done-For-You Setup ($277)', time: '3 hours ago' },
+          { email: 'dav***@gmail.com', loc: 'Singapore, SG', item: 'Quiet Blueprint + 3 Audios ($27)', time: '4 hours ago' }
+        ];
+
+        let idx = 0;
+        let dismissed = false;
+        let hideTimer = null;
+
+        function showNextToast() {
+          if (dismissed) return;
+          const ev = EVENTS[idx % EVENTS.length];
+          idx += 1;
+          buyerEl.textContent = ev.email;
+          locEl.textContent = ev.loc;
+          itemEl.textContent = ev.item;
+          timeEl.textContent = `${ev.time} · Verified Order`;
+          toast.classList.add('show');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            toast.classList.remove('show');
+          }, 5500);
+        }
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            dismissed = true;
+            toast.classList.remove('show');
+            clearTimeout(hideTimer);
+          });
+        }
+
+        setTimeout(() => {
+          showNextToast();
+          setInterval(showNextToast, 30000);
+        }, 6000);
+      } catch (e) {
+        console.warn('[Introvert Toast] Non-fatal notice:', e);
       }
     })();
   </script>
