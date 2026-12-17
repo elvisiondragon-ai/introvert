@@ -4577,6 +4577,7 @@
     // Hide Mobile Sticky CTA when checkout section is visible & wire Hero $277 DFY button
     (function () {
       try {
+        const dfyCheck = document.getElementById('addon-setup-dfy');
         ['hero-cta-dfy', 'hero-note-dfy', 'top-promo-dfy'].forEach((id) => {
           const btn = document.getElementById(id);
           if (btn && dfyCheck) {
