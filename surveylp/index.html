@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Done-For-You Landing Page Survey — eL Vision · Quiet Wealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0e0e13;
+      --surface-2: #15151d;
+      --gold: #D4AF37;
+      --gold-soft: #E8CF7A;
+      --gold-border: rgba(212, 175, 55, 0.3);
+      --text: #F5F7FA;
+      --muted: #A3ACB9;
+      --border: rgba(255, 255, 255, 0.09);
+      --ok: #4ADE80;
+      --err: #F87171;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(ellipse 70% 45% at 50% -10%, rgba(212, 175, 55, 0.08), transparent 70%), var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 0 16px 72px;
+    }
+    .topbar {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      display: grid; place-items: center;
+      color: var(--gold); font-size: 12px;
+    }
+    .back-link {
+      color: var(--muted); text-decoration: none; font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .back-link:hover { color: var(--gold); }
+
+    .wrap { max-width: 860px; margin: 28px auto 0; }
+    .hero-head { text-align: center; margin-bottom: 28px; }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid var(--gold-border); border-radius: 999px;
+      padding: 6px 14px; margin-bottom: 14px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+      line-height: 1.22; margin-bottom: 10px;
+    }
+    .sub { color: var(--muted); font-size: 0.96rem; max-width: 650px; margin: 0 auto; }
+
+    .progress-bar-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 22px;
+      position: sticky; top: 10px; z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+    .progress-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+    .progress-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 20%; background: linear-gradient(90deg, #B48D1F, #E8CF7A); transition: width 0.25s ease; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) { .card { padding: 20px 16px; } }
+    .step-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold-border);
+      color: var(--gold); font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .step-title { font-family: var(--font-display); font-size: 1.15rem; color: #fff; }
+    .step-sub { font-size: 0.84rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 14px; }
+    label.lbl {
+      display: block; font-size: 0.82rem; font-weight: 600; color: var(--text);
+      margin-bottom: 6px;
+    }
+    .hint { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
+      width: 100%;
+      background: #08080b;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 9px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 86px; resize: vertical; }
+
+    /* Theme Preset Swatches */
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: left;
+      color: #fff;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--gold-border); }
+    .preset-btn.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+    .swatches { display: flex; gap: 5px; margin-bottom: 7px; }
+    .swatches span { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+    .preset-name { font-size: 0.82rem; font-weight: 700; display: block; }
+    .preset-desc { font-size: 0.72rem; color: var(--muted); }
+
+    .color-input-row { display: flex; align-items: center; gap: 8px; }
+    .color-input-row input[type="color"] {
+      width: 42px; height: 40px; padding: 2px; border-radius: 8px;
+      border: 1px solid var(--border); background: #08080b; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Checkboxes & Radios */
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .check-pill {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #0a0a0e; border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 12px; cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .check-pill input { margin-top: 3px; accent-color: var(--gold); }
+    .check-pill strong { display: block; color: #fff; font-size: 0.86rem; }
+    .check-pill span { color: var(--muted); font-size: 0.76rem; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #D4AF37 0%, #B48D1F 100%);
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: rgba(212, 175, 55, 0.09);
+      color: var(--gold-soft);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-secondary:hover { background: rgba(212, 175, 55, 0.18); }
+
+    .status-msg {
+      margin-top: 12px; padding: 11px 14px; border-radius: 9px;
+      font-size: 0.86rem; display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.ok { background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.35); color: #BBF7D0; }
+    .status-msg.err { background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); color: #FECACA; }
+
+    .output-box {
+      display: none;
+      background: #08080b;
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .output-box.show { display: block; }
+    .output-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 14px; }
+    pre.prompt-pre {
+      background: #040406;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #E2E8F0;
+      white-space: pre-wrap;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <span class="brand-mark">eL</span>
+      <span>eL VISION · DFY BRIEF</span>
+    </a>
+    <a href="/" class="back-link">← Back to Quiet Wealth</a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-head">
+      <span class="kicker">Done-For-You Landing Page Blueprint</span>
+      <h1>Tell Us Your Niche &amp; Style — We Build Everything</h1>
+      <p class="sub">
+        Fill out this quick survey after picking your niche from the PDF guide. It automatically saves your brief to our team, prepares your payment &amp; Meta Ads setup spec, and generates a complete AI build prompt.
+      </p>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-top">
+        <span id="prog-label">Completion: 0%</span>
+        <span>Auto-saved locally</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+
+    <form id="dfy-form" novalidate>
+      <!-- STEP 1: BRAND & CONTACT -->
+      <section class="card">
+        <div class="step-head">
+          <div class="step-num">01</div>
+          <div>
+            <h2 class="step-title">Brand, Identity &amp; Contact</h2>
+            <p class="step-sub">Who is this landing page for and where should we deliver it?</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-brand">Brand / Pen Name *</label>
+            <input type="text" id="f-brand" name="brand_name" placeholder="e.g. Quiet Focus Lab" required />
+            <span class="hint">Can be 100% faceless (no real name needed).</span>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-initials">Logo Initials (2–3 letters)</label>
+            <input type="text" id="f-initials" name="brand_initials" maxlength="4" placeholder="e.g. QF" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-email">Order / Contact Email *</label>
+            <input type="email" id="f-email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-wa">WhatsApp Number (with country code) *</label>
+            <input type="tel" id="f-wa" name="whatsapp" placeholder="+1 555 123 4567" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-domain">Preferred Domain / Subdomain</label>
+            <input type="text" id="f-domain" name="domain_pref" placeholder="e.g. quietfocus.com or subdomain" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-lang">Target Market &amp; Language *</label>
+            <select id="f-lang" name="market_lang">
+              <option value="English (US / CA / UK / AU / NL / SE)">English (US / CA / UK / AU / NL / SE)</option>
+              <option value="Dutch (Netherlands / Belgium)">Dutch (Netherlands / Belgium)</option>
+              <option value="German (DE / AT / CH)">German (DE / AT / CH)</option>
+              <option value="Indonesian (ID)">Indonesian (ID)</option>
+              <option value="Other (specify in notes)">Other (specify in notes)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: NICHE, PRODUCT & OFFER -->
+      <section class="card">
+        <div class="step-head">
+          <div class="step-num">02</div>
+          <div>
+            <h2 class="step-title">Niche, Product &amp; Offer Stack</h2>
+            <p class="step-sub">Based on your Meta Ad Library research inside the Blueprint.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-niche">Chosen Niche *</label>
+            <input type="text" id="f-niche" name="niche" placeholder="e.g. Sleep & Stress Relief for Remote Workers" required />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-avatar">Target Avatar *</label>
+            <input type="text" id="f-avatar" name="avatar" placeholder="e.g. Burned-out 9-to-5 introverts age 28–50" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="f-pain">Main Pain Point &amp; Dream Outcome *</label>
+          <textarea id="f-pain" name="pain_outcome" placeholder="Pain: waking up exhausted at 3 AM... Dream: deep uninterrupted sleep in 10 minutes without pills." required></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-prod-title">Digital Product Title *</label>
+            <input type="text" id="f-prod-title" name="product_title" placeholder="e.g. The 10-Minute Deep Sleep Reset" required />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-prod-type">Product Format</label>
+            <select id="f-prod-type" name="product_format">
+              <option value="Ebook / PDF Guide">Ebook / PDF Guide</option>
+              <option value="Ebook + Guided Audio Pack">Ebook + Guided Audio Pack</option>
+              <option value="Digital Templates / Prompt Vault">Digital Templates / Prompt Vault</option>
+              <option value="Mini Video / Faceless Course">Mini Video / Faceless Course</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label class="lbl" for="f-price">Selling Price *</label>
+            <input type="text" id="f-price" name="price" value="$27" required />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-strike">Anchor / Strike Price</label>
+            <input type="text" id="f-strike" name="strike_price" value="$147" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-guarantee">Refund Guarantee</label>
+            <select id="f-guarantee" name="guarantee">
+              <option value="7-Day No-Drama Return">7-Day No-Drama Return</option>
+              <option value="14-Day Money-Back Guarantee">14-Day Money-Back Guarantee</option>
+              <option value="30-Day Satisfaction Guarantee">30-Day Satisfaction Guarantee</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="f-bonuses">Included Free Bonuses (one per line)</label>
+          <textarea id="f-bonuses" name="bonuses" placeholder="1. Quick-Start Checklist PDF&#10;2. 14-Day Tracker Sheet&#10;3. Copy-Paste Prompt Vault"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="f-upsells">Optional Order Bump / Add-Ons (leave blank if single product)</label>
+          <input type="text" id="f-upsells" name="upsells" placeholder="e.g. +$19 Audio Pack, +$97 Done-For-You Templates" />
+        </div>
+      </section>
+
+      <!-- STEP 3: THEME, COLORS & TYPOGRAPHY -->
+      <section class="card">
+        <div class="step-head">
+          <div class="step-num">03</div>
+          <div>
+            <h2 class="step-title">Theme, Colors &amp; Typography</h2>
+            <p class="step-sub">Pick a preset or customize exact hex colors for your landing page.</p>
+          </div>
+        </div>
+
+        <label class="lbl">Theme Preset</label>
+        <div class="preset-grid" id="preset-grid">
+          <button type="button" class="preset-btn active" data-preset="obsidian_gold">
+            <div class="swatches"><span style="background:#000000"></span><span style="background:#0E0E13"></span><span style="background:#D4AF37"></span><span style="background:#FFFFFF"></span></div>
+            <span class="preset-name">Obsidian &amp; Gold</span>
+            <span class="preset-desc">Same as Quiet Wealth</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="midnight_emerald">
+            <div class="swatches"><span style="background:#040B08"></span><span style="background:#0B1712"></span><span style="background:#10B981"></span><span style="background:#F3F7F5"></span></div>
+            <span class="preset-name">Midnight Emerald</span>
+            <span class="preset-desc">Health / Calm / Wealth</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="royal_navy">
+            <div class="swatches"><span style="background:#060A14"></span><span style="background:#0F172A"></span><span style="background:#E2C275"></span><span style="background:#F8FAFC"></span></div>
+            <span class="preset-name">Royal Navy &amp; Sand</span>
+            <span class="preset-desc">Trust &amp; Authority</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="warm_ivory">
+            <div class="swatches"><span style="background:#FAF8F5"></span><span style="background:#FFFFFF"></span><span style="background:#B48D1F"></span><span style="background:#171717"></span></div>
+            <span class="preset-name">Editorial Ivory</span>
+            <span class="preset-desc">Light &amp; Clean Luxury</span>
+          </button>
+        </div>
+        <input type="hidden" id="f-theme-name" name="theme_name" value="Obsidian & Gold" />
+
+        <div class="grid-3">
+          <div class="field">
+            <label class="lbl" for="f-c-bg">Background Color</label>
+            <div class="color-input-row">
+              <input type="color" id="p-c-bg" value="#000000" />
+              <input type="text" id="f-c-bg" name="color_bg" value="#000000" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-c-accent">Primary Accent / CTA</label>
+            <div class="color-input-row">
+              <input type="color" id="p-c-accent" value="#D4AF37" />
+              <input type="text" id="f-c-accent" name="color_accent" value="#D4AF37" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-c-text">Main Text Color</label>
+            <div class="color-input-row">
+              <input type="color" id="p-c-text" value="#FFFFFF" />
+              <input type="text" id="f-c-text" name="color_text" value="#FFFFFF" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-font">Typography &amp; Mood</label>
+            <select id="f-font" name="font_style">
+              <option value="Editorial Luxury (Cinzel Serif + Plus Jakarta Sans)">Editorial Luxury (Serif + Clean Sans)</option>
+              <option value="Modern Tech Minimal (Inter + JetBrains Mono)">Modern Tech Minimal (Sans + Mono)</option>
+              <option value="Warm Storytelling (Lora Editorial + Inter)">Warm Storytelling (Book Serif + Sans)</option>
+              <option value="Bold Direct-Response (High-Contrast Sans)">Bold Direct-Response (High-Contrast Sans)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-tone">Copywriting Tone</label>
+            <select id="f-tone" name="copy_tone">
+              <option value="Calm, honest, empathetic (anti-hype)">Calm, honest, empathetic (anti-hype)</option>
+              <option value="Provocative & direct (call out common mistakes)">Provocative &amp; direct (call out common mistakes)</option>
+              <option value="Scientific & data-backed">Scientific &amp; data-backed</option>
+              <option value="Spiritual / Nervous-system aligned">Spiritual / Nervous-system aligned</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: SECTIONS, STORY & TRACKING -->
+      <section class="card">
+        <div class="step-head">
+          <div class="step-num">04</div>
+          <div>
+            <h2 class="step-title">Page Sections, Story &amp; Tracking</h2>
+            <p class="step-sub">Choose which conversion blocks to include on your landing page.</p>
+          </div>
+        </div>
+
+        <label class="lbl">Sections to Include</label>
+        <div class="check-grid" style="margin-bottom: 16px;">
+          <label class="check-pill"><input type="checkbox" name="sec" value="Above-the-fold Hero + Mobile Sticky CTA" checked /><div><strong>Hero + Mobile Sticky CTA</strong><span>Instant buy button on mobile</span></div></label>
+          <label class="check-pill"><input type="checkbox" name="sec" value="Origin Story / Why It Works Chapter" checked /><div><strong>Origin Story / Discovery</strong><span>Builds deep emotional trust</span></div></label>
+          <label class="check-pill"><input type="checkbox" name="sec" value="4-Step Method Breakdown" checked /><div><strong>4-Step Method</strong><span>Clear mechanism explanation</span></div></label>
+          <label class="check-pill"><input type="checkbox" name="sec" value="Before & After Life Scenes" checked /><div><strong>Before &amp; After Scenes</strong><span>Visualizes dream outcome</span></div></label>
+          <label class="check-pill"><input type="checkbox" name="sec" value="Modular Value Stack & Free Bonuses" checked /><div><strong>Value Stack &amp; Bonuses</strong><span>Justifies price &amp; anchor</span></div></label>
+          <label class="check-pill"><input type="checkbox" name="sec" value="Verified Buyer Reviews + FAQ + Social Proof Toast" checked /><div><strong>Reviews + FAQ + Live Toast</strong><span>Removes final objections</span></div></label>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="f-story">Your Story / Angle Notes (optional)</label>
+          <textarea id="f-story" name="story_notes" placeholder="Any personal story, competitor reference URL, or specific points you want highlighted..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-pixel">Meta Pixel ID (if you already have one)</label>
+            <input type="text" id="f-pixel" name="meta_pixel_id" placeholder="Leave blank if we create it for you" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-clarity">Microsoft Clarity ID (optional)</label>
+            <input type="text" id="f-clarity" name="clarity_id" placeholder="e.g. zq8wggo0u3 (or leave blank)" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: PAYMENT PROCESSOR & META ADS -->
+      <section class="card">
+        <div class="step-head">
+          <div class="step-num">05</div>
+          <div>
+            <h2 class="step-title">Payment Processor &amp; Ad Setup</h2>
+            <p class="step-sub">Where your customer payments go — 100% directly to your own account.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-pay">Preferred Payment Processor *</label>
+            <select id="f-pay" name="payment_processor">
+              <option value="PayPal Business (with Guest Debit/Credit Card)">PayPal Business (with Guest Debit/Credit Card)</option>
+              <option value="Stripe (Credit/Debit Card + Apple/Google Pay)">Stripe (Credit/Debit Card + Apple/Google Pay)</option>
+              <option value="Both Stripe & PayPal">Both Stripe &amp; PayPal</option>
+            </select>
+            <span class="hint">Never paste secret API keys here — our team connects keys securely with you via WhatsApp.</span>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-currency">Checkout Currency *</label>
+            <select id="f-currency" name="currency">
+              <option value="USD ($)">USD ($)</option>
+              <option value="EUR (€)">EUR (€)</option>
+              <option value="GBP (£)">GBP (£)</option>
+              <option value="CAD (CA$)">CAD (CA$)</option>
+              <option value="AUD (A$)">AUD (A$)</option>
+              <option value="IDR (Rp)">IDR (Rp)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="f-pay-email">PayPal / Stripe Account Email</label>
+            <input type="email" id="f-pay-email" name="payment_account_email" placeholder="merchant@yourdomain.com" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-ads-geo">Target Countries for Meta Ads</label>
+            <input type="text" id="f-ads-geo" name="ads_countries" value="NL, CA, SE, UK, AU (or US)" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submit-btn">
+          Submit Brief &amp; Generate AI Build Prompt →
+        </button>
+        <div id="status-msg" class="status-msg" role="status"></div>
+
+        <div id="output-box" class="output-box">
+          <h3 style="font-family: var(--font-display); color: var(--gold-soft); font-size: 1.1rem;">
+            Your AI Master Prompt Is Ready (Sent to Admin + Saved)
+          </h3>
+          <p style="font-size: 0.84rem; color: var(--muted); margin-top: 4px;">
+            You can copy this prompt for ChatGPT / Claude / Gemini, download it as <code>.txt</code>, or send it directly to our admin on WhatsApp.
+          </p>
+          <div class="output-actions">
+            <button type="button" class="btn-secondary" id="copy-prompt-btn">Copy Full Prompt</button>
+            <button type="button" class="btn-secondary" id="dl-prompt-btn">Download .txt</button>
+            <a href="#" target="_blank" rel="noopener" class="btn-secondary" id="wa-send-btn">Send Brief to Admin (WhatsApp) →</a>
+          </div>
+          <pre class="prompt-pre" id="prompt-preview"></pre>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://nlrgdhpmsittuwiiindq.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scmdkaHBtc2l0dHV3aWlpbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDM2MDUsImV4cCI6MjA4OTgwMzYwNX0.2zDvAe28Ho3BWUZC2Sxk7-PopwW0do2139xelPgEwLo';
+      const WA_ADMIN = '6289530415457';
+      const LS_KEY = 'el_dfy_lp_survey_v1';
+
+      const PRESETS = {
+        obsidian_gold: { name: 'Obsidian & Gold', bg: '#000000', accent: '#D4AF37', text: '#FFFFFF' },
+        midnight_emerald: { name: 'Midnight Emerald', bg: '#040B08', accent: '#10B981', text: '#F3F7F5' },
+        royal_navy: { name: 'Royal Navy & Sand', bg: '#060A14', accent: '#E2C275', text: '#F8FAFC' },
+        warm_ivory: { name: 'Editorial Ivory', bg: '#FAF8F5', accent: '#B48D1F', text: '#171717' }
+      };
+
+      const form = document.getElementById('dfy-form');
+      const statusEl = document.getElementById('status-msg');
+      const outBox = document.getElementById('output-box');
+      const previewEl = document.getElementById('prompt-preview');
+      const submitBtn = document.getElementById('submit-btn');
+
+      // Sync color pickers <-> hex text inputs
+      [['p-c-bg', 'f-c-bg'], ['p-c-accent', 'f-c-accent'], ['p-c-text', 'f-c-text']].forEach(([pId, tId]) => {
+        const p = document.getElementById(pId);
+        const t = document.getElementById(tId);
+        p.addEventListener('input', () => { t.value = p.value.toUpperCase(); saveDraft(); });
+        t.addEventListener('input', () => {
+          if (/^#[0-9A-Fa-f]{6}$/.test(t.value.trim())) p.value = t.value.trim();
+          saveDraft();
+        });
+      });
+
+      // Preset buttons
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          document.getElementById('f-theme-name').value = p.name;
+          document.getElementById('f-c-bg').value = p.bg;
+          document.getElementById('p-c-bg').value = p.bg;
+          document.getElementById('f-c-accent').value = p.accent;
+          document.getElementById('p-c-accent').value = p.accent;
+          document.getElementById('f-c-text').value = p.text;
+          document.getElementById('p-c-text').value = p.text;
+          saveDraft();
+        });
+      });
+
+      function updateProgress() {
+        const req = [...form.querySelectorAll('[required]')];
+        const filled = req.filter(el => el.value.trim().length > 0).length;
+        const pct = Math.round((filled / req.length) * 100);
+        document.getElementById('prog-fill').style.width = Math.max(10, pct) + '%';
+        document.getElementById('prog-label').textContent = `Required fields completed: ${filled}/${req.length} (${pct}%)`;
+      }
+
+      function saveDraft() {
+        const data = {};
+        new FormData(form).forEach((v, k) => {
+          if (k === 'sec') return;
+          data[k] = v;
+        });
+        data.sections = [...form.querySelectorAll('input[name="sec"]:checked')].map(c => c.value);
+        localStorage.setItem(LS_KEY, JSON.stringify(data));
+        updateProgress();
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (!raw) { updateProgress(); return; }
+          const data = JSON.parse(raw);
+          Object.entries(data).forEach(([k, v]) => {
+            if (k === 'sections' && Array.isArray(v)) {
+              form.querySelectorAll('input[name="sec"]').forEach(c => { c.checked = v.includes(c.value); });
+              return;
+            }
+            const el = form.elements[k];
+            if (el) el.value = v;
+          });
+          if (data.color_bg) document.getElementById('p-c-bg').value = data.color_bg;
+          if (data.color_accent) document.getElementById('p-c-accent').value = data.color_accent;
+          if (data.color_text) document.getElementById('p-c-text').value = data.color_text;
+        } catch (e) {}
+        updateProgress();
+      }
+
+      form.addEventListener('input', saveDraft);
+      form.addEventListener('change', saveDraft);
+      loadDraft();
+
+      function buildAIPrompt(d) {
+        return `You are a Senior Full-Stack Direct-Response Web Engineer & Conversion Copywriter.
+Build a complete, high-converting, single-file production \`index.html\` landing page (ready to deploy on Cloudflare Workers/Pages) following the exact architecture of a proven dark-luxury digital product funnel.
+
+=== 1. BRAND & MARKET ===
+- Brand / Pen Name: ${d.brand_name} (Logo initials: ${d.brand_initials || d.brand_name.slice(0,2).toUpperCase()})
+- Domain Target: ${d.domain_pref || 'TBD (Cloudflare deployment)'}
+- Contact Email: ${d.email} | WhatsApp: ${d.whatsapp}
+- Target Language & Market: ${d.market_lang}
+- Target Countries for Meta Ads: ${d.ads_countries}
+
+=== 2. NICHE, AVATAR & OFFER ===
+- Niche: ${d.niche}
+- Target Avatar: ${d.avatar}
+- Core Pain & Dream Outcome: ${d.pain_outcome}
+- Product Title: ${d.product_title}
+- Product Format: ${d.product_format}
+- Core Price: ${d.price} (Anchor Strike Price: ${d.strike_price || 'None'})
+- Refund Guarantee: ${d.guarantee}
+- Free Bonuses Included:
+${d.bonuses || '- Quick-Start Checklist PDF'}
+- Optional Add-Ons / Order Bumps: ${d.upsells || 'None (single core offer)'}
+
+=== 3. DESIGN SYSTEM (THEME, COLORS & TYPOGRAPHY) ===
+- Theme Preset: ${d.theme_name}
+- Background Hex: ${d.color_bg}
+- Primary Accent / CTA Button Hex: ${d.color_accent}
+- Main Text Hex: ${d.color_text}
+- Typography Style: ${d.font_style}
+- Copywriting Tone: ${d.copy_tone}
+- Story / Angle Notes: ${d.story_notes || 'Use empathetic, anti-hype storytelling tailored to the avatar.'}
+
+=== 4. REQUIRED PAGE SECTIONS & CONVERSION UX ===
+Include these exact blocks in order:
+${(d.sections || []).map((s, i) => `${i + 1}. ${s}`).join('\n')}
+
+CRITICAL MOBILE CONVERSION RULES:
+- 90%+ traffic comes from mobile Meta Ads: place the primary CTA button ABOVE THE FOLD on 375px mobile screens (no long wall of text pushing the button off-screen).
+- Include a fixed Mobile Sticky Bottom CTA bar (<= 820px) that scrolls smoothly to \`#checkout\` and auto-hides via IntersectionObserver when \`#checkout\` is visible.
+- Zero horizontal overflow across 320px, 375px, 768px, and desktop.
+
+=== 5. PAYMENT PROCESSOR & TRACKING ===
+- Payment Processor: ${d.payment_processor}
+- Currency: ${d.currency}
+- Merchant Account Email: ${d.payment_account_email || d.email}
+- Checkout Form Fields: Required Email (for instant digital delivery), Optional Name & WhatsApp, live order total calculation if add-ons exist, and secure redirect to ${d.payment_processor} (supporting guest Debit/Credit Card checkout).
+- Meta Pixel ID: ${d.meta_pixel_id || 'PLACEHOLDER_PIXEL_ID'} (fire PageView, ViewContent on load, and AddPaymentInfo on checkout button click).
+- Microsoft Clarity ID: ${d.clarity_id || 'PLACEHOLDER_CLARITY_ID'}.
+
+=== 6. 4 RELEVANT PRODUCT VISUALS / IMAGE SLOTS (REQUIRED SO PAGE IS RICH & VISUAL) ===
+Do NOT leave the page text-only. Include 4 clean image slots in \`index.html\` (\`scene1.webp\` to \`scene4.webp\` with matching width/height & subtle CSS fallback/cards) AND generate 4 ready-to-use Gemini/AI image prompts tailored specifically to "${d.niche}" & "${d.product_title}" matching the color palette (${d.color_bg} + ${d.color_accent}):
+1. Image 1 (Hero Product / Bundle Mockup): Photorealistic mockup of "${d.product_title}" (${d.product_format}) + bonus guides in the chosen theme colors.
+2. Image 2 (Pain / Silent Reality Scene): Cinematic visual of "${d.avatar}" experiencing the core pain point (no cheesy stock smiles).
+3. Image 3 (Method / Mechanism Visual): Clean editorial visual illustrating how the solution works step by step.
+4. Image 4 (Dream Outcome / Transformation Scene): Emotional Before-to-After lifestyle scene showing the desired relief.
+
+=== 7. OUTPUT INSTRUCTIONS ===
+Return:
+1) A clean, self-contained \`index.html\` (vanilla HTML + CSS + JS, zero build step, all SVG payment badges inline, 4 image slots wired, fast mobile load)
+2) The 4 bespoke AI image generation prompts (\`scene1.webp\` – \`scene4.webp\`)
+3) A short Meta Ads launch checklist (Primary Text, Headline, Description, and recommended ad structure).`;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.className = 'status-msg';
+        const req = [...form.querySelectorAll('[required]')];
+        const missing = req.find(el => !el.value.trim());
+        if (missing) {
+          missing.focus();
+          statusEl.textContent = 'Please fill in all required (*) fields first.';
+          statusEl.className = 'status-msg show err';
+          return;
+        }
+
+        const fd = new FormData(form);
+        const payload = {};
+        fd.forEach((v, k) => { if (k !== 'sec') payload[k] = String(v).trim(); });
+        payload.sections = [...form.querySelectorAll('input[name="sec"]:checked')].map(c => c.value);
+        const aiPrompt = buildAIPrompt(payload);
+        payload.ai_prompt = aiPrompt;
+
+        previewEl.textContent = aiPrompt;
+        outBox.classList.add('show');
+
+        const waMsg = encodeURIComponent(
+          `Hi Admin, I just submitted my DFY Landing Page Survey!\n` +
+          `Brand: ${payload.brand_name}\n` +
+          `Niche: ${payload.niche}\n` +
+          `Product: ${payload.product_title} (${payload.price})\n` +
+          `Payment: ${payload.payment_processor}\n` +
+          `Email: ${payload.email}\n\n` +
+          `--- AI BUILD PROMPT ---\n${aiPrompt.slice(0, 1400)}`
+        );
+        document.getElementById('wa-send-btn').href = `https://wa.me/${WA_ADMIN}?text=${waMsg}`;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Brief & Prompt to Admin...';
+        try {
+          let sentOk = false;
+          // 1. Auto-send via Cloudflare Worker (/api/survey-submit -> WhatsApp Admin + Supabase)
+          try {
+            const apiRes = await fetch('/api/survey-submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                survey_data: payload,
+                ai_prompt: aiPrompt,
+                supabase_url: SUPABASE_URL,
+                supabase_key: SUPABASE_ANON_KEY
+              })
+            });
+            if (apiRes.ok) {
+              const apiData = await apiRes.json();
+              sentOk = Boolean(apiData.success || apiData.wa_sent || apiData.db_saved);
+            }
+          } catch (e) {}
+
+          // 2. Direct Supabase fallback (when running without Worker, e.g. static preview)
+          if (!sentOk) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/lp_surveys`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                'Prefer': 'return=minimal'
+              },
+              body: JSON.stringify({
+                email: payload.email,
+                whatsapp: payload.whatsapp,
+                brand_name: payload.brand_name,
+                niche: payload.niche,
+                payment_processor: payload.payment_processor,
+                theme_name: payload.theme_name,
+                survey_data: payload,
+                ai_prompt: aiPrompt
+              })
+            });
+            sentOk = res.ok;
+          }
+
+          if (sentOk) {
+            statusEl.textContent = 'Sent automatically to Admin & AI prompt generated below!';
+            statusEl.className = 'status-msg show ok';
+          } else {
+            throw new Error('Fallback to manual WhatsApp');
+          }
+        } catch (err) {
+          statusEl.textContent = 'AI prompt generated below! Click "Send Brief to Admin (WhatsApp)" or Download .txt to send it to our team.';
+          statusEl.className = 'status-msg show ok';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Update & Regenerate AI Build Prompt →';
+          outBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.getElementById('copy-prompt-btn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(previewEl.textContent);
+          document.getElementById('copy-prompt-btn').textContent = '✓ Copied!';
+          setTimeout(() => { document.getElementById('copy-prompt-btn').textContent = 'Copy Full Prompt'; }, 2000);
+        } catch (e) {}
+      });
+
+      document.getElementById('dl-prompt-btn').addEventListener('click', () => {
+        const blob = new Blob([previewEl.textContent], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `dfy-lp-prompt-${(document.getElementById('f-brand').value || 'brief').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1965,44 +1965,68 @@
         padding: 56px 0;
       }
       .hero {
-        padding: 44px 0 52px;
+        padding: 24px 0 44px;
       }
-      .hero-badge {
-        font-size: 10px;
-        letter-spacing: 0.08em;
-        padding: 7px 12px;
-        margin-bottom: 20px;
-      }
-      .hero-title {
-        font-size: clamp(1.58rem, 6.8vw, 2.15rem);
-        line-height: 1.24;
-        letter-spacing: 0.02em;
-        margin-bottom: 18px;
-      }
-      .hero-gold-line {
-        font-size: 1.04rem;
-        margin-bottom: 20px;
-      }
-      .hero-desc {
-        font-size: 0.97rem;
-        line-height: 1.75;
-        margin-bottom: 28px;
-      }
-      .hero-actions {
+      .hero > .container {
+        display: flex;
         flex-direction: column;
         width: 100%;
-        gap: 12px;
+        max-width: 100%;
+        overflow: hidden;
+      }
+      .hero > .container > * {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+      .hero-badge {
+        order: 1;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
+        padding: 6px 12px;
+        margin-bottom: 14px;
+        align-self: center;
+      }
+      .hero-title {
+        order: 2;
+        font-size: clamp(1.42rem, 6.2vw, 2.05rem);
+        line-height: 1.22;
+        letter-spacing: 0.02em;
+        margin-bottom: 14px;
+      }
+      .hero-gold-line {
+        order: 3;
+        font-size: 0.98rem;
+        line-height: 1.48;
+        margin-bottom: 18px;
+      }
+      .hero-actions {
+        order: 4;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .hero-desc {
+        order: 5;
+        font-size: 0.95rem;
+        line-height: 1.72;
+        margin-bottom: 24px;
+      }
+      .hero-mockup-stage {
+        order: 6;
+      }
+      .hero-meta {
+        order: 7;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 24px;
+        padding-top: 20px;
       }
       .hero-actions .btn-primary,
       .hero-actions .btn-secondary {
         width: 100%;
-        padding: 16px 20px;
-      }
-      .hero-meta {
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 32px;
-        padding-top: 22px;
+        padding: 15px 18px;
       }
       .eyebrow {
         font-size: 10px;
@@ -2474,9 +2498,72 @@
       .sp-toast {
         left: 12px;
         right: 12px;
-        bottom: 12px;
+        bottom: 78px;
         width: auto;
         max-width: none;
+      }
+    }
+    /* Mobile Sticky Bottom CTA Bar */
+    .mobile-sticky-cta {
+      display: none;
+    }
+    @media (max-width: 820px) {
+      body {
+        padding-bottom: 76px;
+      }
+      .mobile-sticky-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 96;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(10, 10, 14, 0.96);
+        border-top: 1px solid rgba(212, 175, 55, 0.35);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.72);
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .mobile-sticky-cta.is-hidden {
+        transform: translateY(110%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mobile-sticky-info {
+        min-width: 0;
+      }
+      .mobile-sticky-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mobile-sticky-sub {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--gold-soft);
+      }
+      .mobile-sticky-sub del {
+        color: rgba(255, 255, 255, 0.45);
+        margin-right: 4px;
+      }
+      .mobile-sticky-btn {
+        flex-shrink: 0;
+        padding: 11px 16px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #D4AF37 0%, #B48D1F 100%);
+        color: #000000;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        white-space: nowrap;
       }
     }
     .founder-quote-frame {
@@ -2583,13 +2670,16 @@
               <li>✓ 3 Nervous System Audios (<del style="opacity:0.55;">$20</del> Included FREE)</li>
               <li>✓ 5 Free Bonus PDFs (Guides, Ideas &amp; Optional Canva Mockups)</li>
               <li>✓ 7-Day No-Drama Return Guarantee</li>
+              <li style="margin-top: 6px; padding-top: 8px; border-top: 1px dashed rgba(212, 175, 55, 0.35); color: var(--gold-soft);">
+                <strong>★ Recommended for Starters (+$250 / $277 Total):</strong> Done-For-You Landing Page, Payment Processor &amp; Meta Ads — just click Run Ads.
+              </li>
             </ul>
           </div>
         </div>
 
         <div class="hero-actions">
-          <a href="#checkout" id="hero-cta-primary" class="btn-primary">Get Instant Access + 5 PDF Bonuses — $27</a>
-          <a href="#origin-story" class="btn-secondary">Read My 17-Year Story ↓</a>
+          <a href="#checkout" id="hero-cta-primary" class="btn-primary">Get Core Blueprint + 5 PDFs — $27</a>
+          <a href="#checkout" id="hero-cta-dfy" class="btn-secondary" style="border-color: var(--gold); color: var(--gold-soft); background: rgba(212, 175, 55, 0.08);">★ Done-For-You Complete Setup — $277</a>
         </div>
         <div class="hero-meta">
           <div class="hero-meta-item"><strong>100% Faceless</strong> · Zero Camera Required</div>
@@ -3300,16 +3390,16 @@
             </p>
           </div>
 
-          <div class="modular-card" data-addon-target="addon-setup-dfy" role="button" tabindex="0">
+          <div class="modular-card" data-addon-target="addon-setup-dfy" role="button" tabindex="0" style="border-color: var(--gold); background: linear-gradient(155deg, rgba(212, 175, 55, 0.1) 0%, var(--bg-surface) 100%);">
             <div class="modular-top">
-              <span class="modular-badge">All-In Add-On · One-Time Work</span>
+              <span class="modular-badge" style="background: rgba(212, 175, 55, 0.22); color: #F5D77F; border-color: var(--gold);">★ Most Recommended for Starters</span>
               <span class="modular-price">+$250</span>
             </div>
-            <h3>All-In Done-For-You Setup (Meta + Cloudflare + Stripe/PayPal)</h3>
+            <h3>All-In Done-For-You Setup (Landing Page + Payment + Meta Ads)</h3>
             <p>
-              The easiest, cheapest way to skip all technical trial and error: after you choose your niche from research, we build your <strong>Meta account + Meta Pixel + Ad Account</strong> until ready to advertise, deploy your <strong>dedicated landing page on Cloudflare with its own running server — just like this landing page</strong>, and wire checkout so every purchase goes directly to <strong>your bank account via Stripe or PayPal</strong>. One click and you are ready to run ads — just pay once ($250) and it’s done.
+              <strong>Zero headache. Zero tech overwhelm.</strong> You simply read the PDF, choose your niche, and follow our guidance — we handle everything else for you: we build your <strong>entire dedicated Cloudflare landing page</strong> (just like this one), connect your <strong>payment processor (Stripe or PayPal)</strong> straight to your bank account, and <strong>create &amp; configure your Meta Ads</strong>. All you have to do is click <strong>Run Ads</strong> and earn. <strong>This is the #1 most recommended option for starters.</strong>
             </p>
-            <div class="modular-action">+ Click to Add to Order</div>
+            <div class="modular-action">+ Click to Add Recommended Setup</div>
           </div>
 
           <div class="modular-card ultimate" data-addon-target="addon-private-circle" role="button" tabindex="0">
@@ -3421,20 +3511,20 @@
 
           <!-- Optional Add-Ons -->
           <div class="addon-list" id="addon-list">
-            <label class="addon-card" for="addon-setup-dfy">
-              <input type="checkbox" id="addon-setup-dfy" class="addon-checkbox" data-price="250" data-row="sum-row-dfy" data-label="All-In Done-For-You Setup (Meta + Pixel + Cloudflare LP + Stripe/PayPal · One-Time)" onchange="window.updateOrderUI && window.updateOrderUI()" />
+            <label class="addon-card" for="addon-setup-dfy" style="border-color: var(--gold); background: linear-gradient(155deg, rgba(212, 175, 55, 0.11) 0%, var(--bg-surface) 100%);">
+              <input type="checkbox" id="addon-setup-dfy" class="addon-checkbox" data-price="250" data-row="sum-row-dfy" data-label="All-In Done-For-You Setup (Landing Page + Payment + Meta Ads · Recommended)" onchange="window.updateOrderUI && window.updateOrderUI()" />
               <div class="addon-body">
                 <div class="addon-top">
-                  <span class="addon-title">Add All-In Done-For-You Setup (Meta + Cloudflare Server + Stripe/PayPal)</span>
+                  <span class="addon-title">★ RECOMMENDED FOR STARTERS: All-In Done-For-You Setup</span>
                   <span class="addon-price">+$250</span>
                 </div>
                 <p class="addon-desc">
-                  <strong>One-time work ($250):</strong> After you pick your niche, we build your Meta account + Pixel + Ad Account, create your Cloudflare landing page with its own running server (<strong>just like this landing page</strong>), and connect Stripe or PayPal straight to your bank account. One click and you’re ready to advertise — zero trial and error.
+                  <strong>Skip all the tech hassle:</strong> You just read the PDF, pick your niche, and follow our guidance — we build your <strong>entire landing page</strong>, wire your <strong>payment processor (Stripe/PayPal)</strong> with your account, and <strong>create your Meta Ads</strong> for you. Ready for you to simply click <strong>Run Ads</strong> and earn.
                 </p>
               </div>
             </label>
 
-            <label class="addon-card" for="addon-private-circle" style="border-color: var(--gold-border); background: linear-gradient(155deg, rgba(212, 175, 55, 0.08) 0%, var(--bg-surface) 100%);">
+            <label class="addon-card" for="addon-private-circle">
               <input type="checkbox" id="addon-private-circle" class="addon-checkbox" data-price="2000" data-row="sum-row-private" data-label="Join The Private Circle (All-In Mentorship · $2,000/mo)" onchange="window.updateOrderUI && window.updateOrderUI()" />
               <div class="addon-body">
                 <div class="addon-top">
@@ -4421,26 +4511,26 @@
         if (!toast || !buyerEl || !locEl || !itemEl || !timeEl) return;
 
         const EVENTS = [
-          { email: 'dan***@gmail.com', loc: 'Austin, US', item: 'Quiet Blueprint + 3 Audios ($27)', time: 'Just now' },
-          { email: 'bra***@ziggo.nl', loc: 'Utrecht, NL', item: 'Quiet Blueprint + 3 Audios ($27)', time: '6 minutes ago' },
-          { email: 'oli***@gmail.com', loc: 'Manchester, UK', item: 'Blueprint + Done-For-You Setup ($277)', time: '14 minutes ago' },
-          { email: 'luc***@gmail.com', loc: 'Toronto, CA', item: 'Quiet Blueprint + 3 Audios ($27)', time: '22 minutes ago' },
-          { email: 'sop***@yahoo.com', loc: 'Chicago, US', item: 'Quiet Blueprint + 3 Audios ($27)', time: '31 minutes ago' },
-          { email: 'lia***@gmail.com', loc: 'Melbourne, AU', item: 'Quiet Blueprint + 3 Audios ($27)', time: '45 minutes ago' },
-          { email: 'san***@gmail.com', loc: 'Haarlem, NL', item: 'Blueprint + Done-For-You Setup ($277)', time: '1 hour ago' },
-          { email: 'dav***@gmail.com', loc: 'Singapore, SG', item: 'Quiet Blueprint + 3 Audios ($27)', time: '1 hour ago' },
-          { email: 'mar***@outlook.com', loc: 'Seattle, US', item: 'Quiet Blueprint + 3 Audios ($27)', time: '2 hours ago' },
-          { email: 'har***@icloud.com', loc: 'Bristol, UK', item: 'Quiet Blueprint + 3 Audios ($27)', time: '2 hours ago' },
+          { email: 'dan***@gmail.com', loc: 'Austin, US', item: 'Blueprint + Done-For-You Setup ($277)', time: 'Just now' },
+          { email: 'bra***@ziggo.nl', loc: 'Utrecht, NL', item: 'Blueprint + Done-For-You Setup ($277)', time: '4 minutes ago' },
+          { email: 'oli***@gmail.com', loc: 'Manchester, UK', item: 'Blueprint + Done-For-You Setup ($277)', time: '9 minutes ago' },
+          { email: 'luc***@gmail.com', loc: 'Toronto, CA', item: 'Quiet Blueprint + 3 Audios ($27)', time: '16 minutes ago' },
+          { email: 'sop***@yahoo.com', loc: 'Chicago, US', item: 'Blueprint + Done-For-You Setup ($277)', time: '24 minutes ago' },
+          { email: 'lia***@gmail.com', loc: 'Melbourne, AU', item: 'Blueprint + Done-For-You Setup ($277)', time: '33 minutes ago' },
+          { email: 'san***@gmail.com', loc: 'Haarlem, NL', item: 'Blueprint + Done-For-You Setup ($277)', time: '41 minutes ago' },
+          { email: 'dav***@gmail.com', loc: 'Vancouver, CA', item: 'Blueprint + Done-For-You Setup ($277)', time: '52 minutes ago' },
+          { email: 'mar***@outlook.com', loc: 'Stockholm, SE', item: 'Quiet Blueprint + 3 Audios ($27)', time: '1 hour ago' },
+          { email: 'har***@icloud.com', loc: 'Bristol, UK', item: 'Blueprint + Done-For-You Setup ($277)', time: '1 hour ago' },
           { email: 'noa***@gmail.com', loc: 'Sydney, AU', item: 'Blueprint + Done-For-You Setup ($277)', time: '2 hours ago' },
-          { email: 'joo***@kpnmail.nl', loc: 'Eindhoven, NL', item: 'Quiet Blueprint + 3 Audios ($27)', time: '3 hours ago' },
-          { email: 'eth***@yahoo.com', loc: 'Denver, US', item: 'Quiet Blueprint + 3 Audios ($27)', time: '3 hours ago' },
-          { email: 'cla***@gmail.com', loc: 'London, UK', item: 'Quiet Blueprint + 3 Audios ($27)', time: '4 hours ago' },
-          { email: 'chl***@gmail.com', loc: 'Brisbane, AU', item: 'Quiet Blueprint + 3 Audios ($27)', time: '4 hours ago' },
-          { email: 'han***@gmx.de', loc: 'Munich, DE', item: 'Blueprint + Done-For-You Setup ($277)', time: '5 hours ago' },
-          { email: 'rya***@gmail.com', loc: 'Vancouver, CA', item: 'Quiet Blueprint + 3 Audios ($27)', time: '5 hours ago' },
+          { email: 'joo***@kpnmail.nl', loc: 'Eindhoven, NL', item: 'Blueprint + Done-For-You Setup ($277)', time: '2 hours ago' },
+          { email: 'eth***@yahoo.com', loc: 'Munich, DE', item: 'Blueprint + Done-For-You Setup ($277)', time: '3 hours ago' },
+          { email: 'cla***@gmail.com', loc: 'London, UK', item: 'Quiet Blueprint + 3 Audios ($27)', time: '3 hours ago' },
+          { email: 'chl***@gmail.com', loc: 'Montreal, CA', item: 'Blueprint + Done-For-You Setup ($277)', time: '4 hours ago' },
+          { email: 'han***@gmx.de', loc: 'Berlin, DE', item: 'Blueprint + Done-For-You Setup ($277)', time: '4 hours ago' },
+          { email: 'rya***@gmail.com', loc: 'Amsterdam, NL', item: 'Blueprint + Done-For-You Setup ($277)', time: '5 hours ago' },
           { email: 'em***@outlook.com', loc: 'Dublin, IE', item: 'Quiet Blueprint + 3 Audios ($27)', time: '6 hours ago' },
-          { email: 'kev***@gmail.com', loc: 'Auckland, NZ', item: 'Quiet Blueprint + 3 Audios ($27)', time: '7 hours ago' },
-          { email: 'sar***@telenet.be', loc: 'Antwerp, BE', item: 'Quiet Blueprint + 3 Audios ($27)', time: '8 hours ago' }
+          { email: 'kev***@gmail.com', loc: 'Auckland, NZ', item: 'Blueprint + Done-For-You Setup ($277)', time: '7 hours ago' },
+          { email: 'sar***@telenet.be', loc: 'Antwerp, BE', item: 'Blueprint + Done-For-You Setup ($277)', time: '8 hours ago' }
         ];
 
         let idx = 0;
@@ -4480,6 +4570,49 @@
         console.warn('[Introvert Toast] Non-fatal notice:', e);
       }
     })();
+
+    // Hide Mobile Sticky CTA when checkout section is visible & wire Hero $277 DFY button
+    (function () {
+      try {
+        const dfyBtn = document.getElementById('hero-cta-dfy');
+        const dfyCheck = document.getElementById('addon-setup-dfy');
+        if (dfyBtn && dfyCheck) {
+          dfyBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!dfyCheck.checked) {
+              dfyCheck.checked = true;
+              if (window.updateOrderUI) window.updateOrderUI();
+            }
+            const co = document.getElementById('checkout');
+            if (co) co.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+
+        const bar = document.getElementById('mobile-sticky-cta');
+        const checkout = document.getElementById('checkout');
+        if (!bar || !checkout || !('IntersectionObserver' in window)) return;
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              bar.classList.toggle('is-hidden', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.08 }
+        );
+        obs.observe(checkout);
+      } catch (e) {
+        console.warn('[Sticky CTA] Non-fatal notice:', e);
+      }
+    })();
   </script>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div id="mobile-sticky-cta" class="mobile-sticky-cta" aria-label="Quick checkout bar">
+    <div class="mobile-sticky-info">
+      <div class="mobile-sticky-title">Quiet Blueprint + 5 PDFs</div>
+      <div class="mobile-sticky-sub"><del>$147</del> <strong>$27 Today</strong> · 7-Day Return</div>
+    </div>
+    <a href="#checkout" class="mobile-sticky-btn">Get Access →</a>
+  </div>
 </body>
 </html>
