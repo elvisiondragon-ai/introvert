@@ -2600,8 +2600,8 @@
 
   <!-- Top Announcement Bar -->
   <div class="promo-bar">
-    <a href="#checkout">
-      <strong>MODULAR ACCESS</strong> · Core AI Blueprint + 5 Free PDF Bonuses — <strong>Only $27 Today</strong> <span>$147</span> →
+    <a href="#checkout" id="top-promo-dfy">
+      <strong>CORE BLUEPRINT $27</strong> <span>$147</span> · <strong>★ Don't Want Tech Hassle? Done-For-You (LP + Pay + Ads) $277 Recommended</strong> →
     </a>
   </div>
 
@@ -2630,6 +2630,9 @@
     <section class="hero">
       <div class="container reveal">
         <div class="hero-badge" id="hero-badge">FOR INTROVERTS BUILDING PRIVACY-FIRST INCOME IN A FRAGILE ECONOMY</div>
+        <div style="max-width: 760px; margin: 0 auto 18px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--gold-border); background: rgba(212, 175, 55, 0.08); font-size: 0.86rem; color: var(--gold-soft); line-height: 1.5;">
+          <strong>★ Done-For-You Recommendation ($277 Total):</strong> Don’t want to deal with tech? Just read the PDF &amp; pick your niche — we build your entire landing page, payment processor &amp; Meta Ads so you’re ready to click Run Ads. <a href="#checkout" id="hero-note-dfy" style="color: #FFFFFF; text-decoration: underline; font-weight: 700;">Select DFY Setup →</a>
+        </div>
         <h1 class="hero-title" id="hero-title">
           How an Introvert Generates $25,896.56/Month With Simple AI Digital Products — Without Ever Showing His Face on Camera.
         </h1>
@@ -4574,19 +4577,20 @@
     // Hide Mobile Sticky CTA when checkout section is visible & wire Hero $277 DFY button
     (function () {
       try {
-        const dfyBtn = document.getElementById('hero-cta-dfy');
-        const dfyCheck = document.getElementById('addon-setup-dfy');
-        if (dfyBtn && dfyCheck) {
-          dfyBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (!dfyCheck.checked) {
-              dfyCheck.checked = true;
-              if (window.updateOrderUI) window.updateOrderUI();
-            }
-            const co = document.getElementById('checkout');
-            if (co) co.scrollIntoView({ behavior: 'smooth' });
-          });
-        }
+        ['hero-cta-dfy', 'hero-note-dfy', 'top-promo-dfy'].forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn && dfyCheck) {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              if (!dfyCheck.checked) {
+                dfyCheck.checked = true;
+                if (window.updateOrderUI) window.updateOrderUI();
+              }
+              const co = document.getElementById('checkout');
+              if (co) co.scrollIntoView({ behavior: 'smooth' });
+            });
+          }
+        });
 
         const bar = document.getElementById('mobile-sticky-cta');
         const checkout = document.getElementById('checkout');
